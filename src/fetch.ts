@@ -19,7 +19,7 @@ import {
   ShopeeTimeoutError,
 } from "./errors.js";
 import { generateSignature } from "./utils/signature.js";
-import { SDK_VERSION } from "./version.js";
+// import { SDK_VERSION } from "./version.js";
 
 const isMock = typeof (nodeFetch as any).mock === "object";
 
@@ -502,7 +502,7 @@ export class ShopeeFetch {
     if (!isMultipart) {
       headers.set("Content-Type", "application/json");
     }
-    headers.set("User-Agent", `congminh1254/shopee-sdk/v${SDK_VERSION}`);
+    // headers.set("User-Agent", `congminh1254/shopee-sdk/v${SDK_VERSION}`);
     for (const extra of [options.headers, options.request?.headers]) {
       if (extra) {
         Object.entries(extra).forEach(([key, value]) => {
@@ -572,6 +572,10 @@ export class ShopeeFetch {
           ? ((responseData as Record<string, unknown>).request_id as string | undefined)
           : undefined
       );
+
+      if (!response.ok) {
+        throw new ShopeeApiError(response.status, responseData);
+      }
 
       if (isJson) {
         // Type guard for JSON response with error field
