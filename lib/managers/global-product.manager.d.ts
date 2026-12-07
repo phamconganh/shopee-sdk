@@ -1,664 +1,271 @@
-import { BaseManager } from "./base.manager.js";
+import { AddGlobalItemRequest, AddGlobalItemResponse, AddGlobalModelRequest, AddGlobalModelResponse, CategoryRecommendRequest, CategoryRecommendResponse, CreatePublishTaskRequest, CreatePublishTaskResponse, DeleteGlobalItemRequest, DeleteGlobalItemResponse, DeleteGlobalModelRequest, DeleteGlobalModelResponse, GetAttributeTreeRequest, GetAttributeTreeResponse, GetBrandListRequest, GetBrandListResponse, GetCategoryRequest, GetCategoryResponse, GetGlobalItemIdRequest, GetGlobalItemIdResponse, GetGlobalItemInfoRequest, GetGlobalItemInfoResponse, GetGlobalItemLimitRequest, GetGlobalItemLimitResponse, GetGlobalItemListRequest, GetGlobalItemListResponse, GetGlobalModelListRequest, GetGlobalModelListResponse, GetLocalAdjustmentRateRequest, GetLocalAdjustmentRateResponse, GetPublishTaskResultRequest, GetPublishTaskResultResponse, GetPublishableShopRequest, GetPublishableShopResponse, GetPublishedListRequest, GetPublishedListResponse, GetRecommendAttributeRequest, GetRecommendAttributeResponse, GetShopPublishableStatusRequest, GetShopPublishableStatusResponse, GetSizeChartDetailRequest, GetSizeChartDetailResponse, GetSizeChartListRequest, GetSizeChartListResponse, GetVariationsRequest, GetVariationsResponse, InitTierVariationRequest, InitTierVariationResponse, SearchGlobalAttributeValueListRequest, SearchGlobalAttributeValueListResponse, SetSyncFieldRequest, SetSyncFieldResponse, SupportSizeChartRequest, SupportSizeChartResponse, UpdateGlobalItemRequest, UpdateGlobalItemResponse, UpdateGlobalModelRequest, UpdateGlobalModelResponse, UpdatePriceRequest, UpdatePriceResponse, UpdateSizeChartRequest, UpdateSizeChartResponse, UpdateStockRequest, UpdateStockResponse, UpdateTierVariationRequest, UpdateTierVariationResponse } from "../schemas/global-product.js";
 import { ShopeeConfig } from "../sdk.js";
-import { GetGlobalCategoryParams, GetGlobalCategoryResponse, GetGlobalItemListParams, GetGlobalItemListResponse, GetGlobalItemInfoParams, GetGlobalItemInfoResponse, GetGlobalModelListParams, GetGlobalModelListResponse, AddGlobalItemParams, AddGlobalItemResponse, UpdateGlobalItemParams, UpdateGlobalItemResponse, DeleteGlobalItemParams, DeleteGlobalItemResponse, AddGlobalModelParams, AddGlobalModelResponse, UpdateGlobalModelParams, UpdateGlobalModelResponse, DeleteGlobalModelParams, DeleteGlobalModelResponse, InitGlobalTierVariationParams, InitGlobalTierVariationResponse, UpdateGlobalTierVariationParams, UpdateGlobalTierVariationResponse, UpdateGlobalStockParams, UpdateGlobalStockResponse, UpdateGlobalPriceParams, UpdateGlobalPriceResponse, GetGlobalAttributeTreeParams, GetGlobalAttributeTreeResponse, GetGlobalBrandListParams, GetGlobalBrandListResponse, GlobalCategoryRecommendParams, GlobalCategoryRecommendResponse, GetGlobalItemLimitParams, GetGlobalItemLimitResponse, GetPublishableShopParams, GetPublishableShopResponse, GetShopPublishableStatusParams, GetShopPublishableStatusResponse, CreatePublishTaskParams, CreatePublishTaskResponse, GetPublishTaskResultParams, GetPublishTaskResultResponse, GetPublishedListParams, GetPublishedListResponse, GetGlobalItemIdParams, GetGlobalItemIdResponse, GetGlobalRecommendAttributeParams, GetGlobalRecommendAttributeResponse, SearchGlobalAttributeValueListParams, SearchGlobalAttributeValueListResponse, GetGlobalVariationsParams, GetGlobalVariationsResponse, SetSyncFieldParams, SetSyncFieldResponse, GetLocalAdjustmentRateParams, GetLocalAdjustmentRateResponse, UpdateLocalAdjustmentRateParams, UpdateLocalAdjustmentRateResponse, GetGlobalSizeChartListParams, GetGlobalSizeChartListResponse, GetGlobalSizeChartDetailParams, GetGlobalSizeChartDetailResponse, UpdateSizeChartParams, UpdateSizeChartResponse, SupportSizeChartParams, SupportSizeChartResponse } from "../schemas/global-product.js";
-/**
- * GlobalProductManager handles all global product operations for China mainland and Korean sellers.
- * Global products allow sellers to manage products centrally and publish them to multiple shops.
- */
+import { BaseManager } from "./base.manager.js";
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class GlobalProductManager extends BaseManager {
     constructor(config: ShopeeConfig);
     /**
-     * Get global category list
+     * Add global item. Only for China mainland sellers using China Seller Centre(CNSC). More details in https://shopee.cn/cooperate/46/53/926.
      *
-     * Use this API to get global category list. Only for China mainland sellers and Korean sellers.
-     *
-     * @param params - Parameters for getting category list
-     * @param params.language - Display language. Should be one of "zh-hans", "en"
-     *
-     * @returns Promise resolving to category list response
-     *
-     * @example
-     * ```typescript
-     * const categories = await sdk.globalProduct.getCategory({
-     *   language: "en"
-     * });
-     * ```
+     * @param {AddGlobalItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<AddGlobalItemResponse>} Promise resolving to the response
      */
-    getCategory(params?: GetGlobalCategoryParams): Promise<GetGlobalCategoryResponse>;
+    addGlobalItem(params: AddGlobalItemRequest, options?: RequestOptions): Promise<AddGlobalItemResponse>;
     /**
-     * Get global item list
+     * Add global model. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get global item id list. Only for China mainland sellers and Korean sellers.
-     *
-     * @param params - Parameters for getting global item list
-     * @param params.page_size - The size of one page. Limit is [1,50]
-     * @param params.offset - Specifies the starting entry of data to return
-     * @param params.update_time_from - The starting date range for retrieving items
-     * @param params.update_time_to - The ending date range for retrieving items
-     *
-     * @returns Promise resolving to global item list response
-     *
-     * @example
-     * ```typescript
-     * const items = await sdk.globalProduct.getGlobalItemList({
-     *   page_size: 20,
-     *   update_time_from: 1611311600,
-     *   update_time_to: 1611311631
-     * });
-     * ```
+     * @param {AddGlobalModelRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<AddGlobalModelResponse>} Promise resolving to the response
      */
-    getGlobalItemList(params: GetGlobalItemListParams): Promise<GetGlobalItemListResponse>;
+    addGlobalModel(params: AddGlobalModelRequest, options?: RequestOptions): Promise<AddGlobalModelResponse>;
     /**
-     * Get global item information
+     * Recommend category by item name. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get global item detailed information.
-     *
-     * @param params - Parameters for getting global item info
-     * @param params.global_item_id_list - List of global item IDs to retrieve (max 50)
-     *
-     * @returns Promise resolving to global item info response
-     *
-     * @example
-     * ```typescript
-     * const itemInfo = await sdk.globalProduct.getGlobalItemInfo({
-     *   global_item_id_list: [123456, 789012]
-     * });
-     * ```
+     * @param {CategoryRecommendRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CategoryRecommendResponse>} Promise resolving to the response
      */
-    getGlobalItemInfo(params: GetGlobalItemInfoParams): Promise<GetGlobalItemInfoResponse>;
+    categoryRecommend(params: CategoryRecommendRequest, options?: RequestOptions): Promise<CategoryRecommendResponse>;
     /**
-     * Get global model list
+     * Create publish task for global item. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get global model list for a global item.
-     *
-     * @param params - Parameters for getting global model list
-     * @param params.global_item_id - Global item ID
-     *
-     * @returns Promise resolving to global model list response
-     *
-     * @example
-     * ```typescript
-     * const models = await sdk.globalProduct.getGlobalModelList({
-     *   global_item_id: 123456
-     * });
-     * ```
+     * @param {CreatePublishTaskRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CreatePublishTaskResponse>} Promise resolving to the response
      */
-    getGlobalModelList(params: GetGlobalModelListParams): Promise<GetGlobalModelListResponse>;
+    createPublishTask(params: CreatePublishTaskRequest, options?: RequestOptions): Promise<CreatePublishTaskResponse>;
     /**
-     * Add a global item
+     * Delete global item. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to add a new global item.
-     *
-     * @param params - Parameters for adding a global item
-     * @returns Promise resolving to add global item response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.addGlobalItem({
-     *   category_id: 100182,
-     *   global_item_name: "Test Product",
-     *   description: "This is a test product",
-     *   weight: 1.0,
-     *   image: {
-     *     image_id_list: ["image123"]
-     *   }
-     * });
-     * ```
+     * @param {DeleteGlobalItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DeleteGlobalItemResponse>} Promise resolving to the response
      */
-    addGlobalItem(params: AddGlobalItemParams): Promise<AddGlobalItemResponse>;
+    deleteGlobalItem(params: DeleteGlobalItemRequest, options?: RequestOptions): Promise<DeleteGlobalItemResponse>;
     /**
-     * Update a global item
+     * Delete global model. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to update an existing global item.
-     *
-     * @param params - Parameters for updating a global item
-     * @returns Promise resolving to update global item response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updateGlobalItem({
-     *   global_item_id: 123456,
-     *   global_item_name: "Updated Product Name",
-     *   description: "Updated description"
-     * });
-     * ```
+     * @param {DeleteGlobalModelRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DeleteGlobalModelResponse>} Promise resolving to the response
      */
-    updateGlobalItem(params: UpdateGlobalItemParams): Promise<UpdateGlobalItemResponse>;
+    deleteGlobalModel(params: DeleteGlobalModelRequest, options?: RequestOptions): Promise<DeleteGlobalModelResponse>;
     /**
-     * Delete a global item
+     * Get the mtsku attribute trees for categories
      *
-     * Use this API to delete a global item.
-     *
-     * @param params - Parameters for deleting a global item
-     * @param params.global_item_id - Global item ID to delete
-     *
-     * @returns Promise resolving to delete global item response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.deleteGlobalItem({
-     *   global_item_id: 123456
-     * });
-     * ```
+     * @param {GetAttributeTreeRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetAttributeTreeResponse>} Promise resolving to the response
      */
-    deleteGlobalItem(params: DeleteGlobalItemParams): Promise<DeleteGlobalItemResponse>;
+    getAttributeTree(params: GetAttributeTreeRequest, options?: RequestOptions): Promise<GetAttributeTreeResponse>;
     /**
-     * Add global models
+     * Use this call to get a list of brand. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to add models to a global item.
-     *
-     * @param params - Parameters for adding global models
-     * @returns Promise resolving to add global model response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.addGlobalModel({
-     *   global_item_id: 123456,
-     *   model_list: [{
-     *     tier_index: [0, 1],
-     *     model_sku: "SKU-001"
-     *   }]
-     * });
-     * ```
+     * @param {GetBrandListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBrandListResponse>} Promise resolving to the response
      */
-    addGlobalModel(params: AddGlobalModelParams): Promise<AddGlobalModelResponse>;
+    getBrandList(params: GetBrandListRequest, options?: RequestOptions): Promise<GetBrandListResponse>;
     /**
-     * Update global models
+     * Get global category. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to update existing global models.
-     *
-     * @param params - Parameters for updating global models
-     * @returns Promise resolving to update global model response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updateGlobalModel({
-     *   global_item_id: 123456,
-     *   model_list: [{
-     *     global_model_id: 789,
-     *     model_sku: "SKU-002"
-     *   }]
-     * });
-     * ```
+     * @param {GetCategoryRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetCategoryResponse>} Promise resolving to the response
      */
-    updateGlobalModel(params: UpdateGlobalModelParams): Promise<UpdateGlobalModelResponse>;
+    getCategory(params?: GetCategoryRequest, options?: RequestOptions): Promise<GetCategoryResponse>;
     /**
-     * Delete global models
+     * Get get_global_item_id by item_id. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to delete global models.
-     *
-     * @param params - Parameters for deleting global models
-     * @returns Promise resolving to delete global model response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.deleteGlobalModel({
-     *   global_item_id: 123456,
-     *   global_model_id_list: [789, 790]
-     * });
-     * ```
+     * @param {GetGlobalItemIdRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetGlobalItemIdResponse>} Promise resolving to the response
      */
-    deleteGlobalModel(params: DeleteGlobalModelParams): Promise<DeleteGlobalModelResponse>;
+    getGlobalItemId(params: GetGlobalItemIdRequest, options?: RequestOptions): Promise<GetGlobalItemIdResponse>;
     /**
-     * Initialize tier variation
+     * Get global item info.Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to initialize tier variation for a global item.
-     *
-     * @param params - Parameters for initializing tier variation
-     * @returns Promise resolving to init tier variation response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.initTierVariation({
-     *   global_item_id: 123456,
-     *   tier_variation: [{
-     *     name: "Color",
-     *     option_list: [
-     *       { option: "Red" },
-     *       { option: "Blue" }
-     *     ]
-     *   }],
-     *   model_list: [{
-     *     tier_index: [0],
-     *     model_sku: "SKU-RED"
-     *   }]
-     * });
-     * ```
+     * @param {GetGlobalItemInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetGlobalItemInfoResponse>} Promise resolving to the response
      */
-    initTierVariation(params: InitGlobalTierVariationParams): Promise<InitGlobalTierVariationResponse>;
+    getGlobalItemInfo(params: GetGlobalItemInfoRequest, options?: RequestOptions): Promise<GetGlobalItemInfoResponse>;
     /**
-     * Update tier variation
+     * Get global item upload control.
      *
-     * Use this API to update tier variation for a global item.
-     *
-     * @param params - Parameters for updating tier variation
-     * @returns Promise resolving to update tier variation response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updateTierVariation({
-     *   global_item_id: 123456,
-     *   tier_variation: [{
-     *     name: "Size",
-     *     option_list: [
-     *       { option: "S" },
-     *       { option: "M" },
-     *       { option: "L" }
-     *     ]
-     *   }]
-     * });
-     * ```
+     * @param {GetGlobalItemLimitRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetGlobalItemLimitResponse>} Promise resolving to the response
      */
-    updateTierVariation(params: UpdateGlobalTierVariationParams): Promise<UpdateGlobalTierVariationResponse>;
+    getGlobalItemLimit(params?: GetGlobalItemLimitRequest, options?: RequestOptions): Promise<GetGlobalItemLimitResponse>;
     /**
-     * Update global item stock
+     * Get global item id list. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to update stock for global items or models.
-     *
-     * @param params - Parameters for updating stock
-     * @returns Promise resolving to update stock response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updateStock({
-     *   global_item_id: 123456,
-     *   stock_list: [{
-     *     shop_id: 67890,
-     *     normal_stock: 100
-     *   }]
-     * });
-     * ```
+     * @param {GetGlobalItemListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetGlobalItemListResponse>} Promise resolving to the response
      */
-    updateStock(params: UpdateGlobalStockParams): Promise<UpdateGlobalStockResponse>;
+    getGlobalItemList(params: GetGlobalItemListRequest, options?: RequestOptions): Promise<GetGlobalItemListResponse>;
     /**
-     * Update global item price
+     * Get global model list. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to update price for global items or models.
-     *
-     * @param params - Parameters for updating price
-     * @returns Promise resolving to update price response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updatePrice({
-     *   global_item_id: 123456,
-     *   price_list: [{
-     *     shop_id: 67890,
-     *     original_price: 29.99
-     *   }]
-     * });
-     * ```
+     * @param {GetGlobalModelListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetGlobalModelListResponse>} Promise resolving to the response
      */
-    updatePrice(params: UpdateGlobalPriceParams): Promise<UpdateGlobalPriceResponse>;
+    getGlobalModelList(params: GetGlobalModelListRequest, options?: RequestOptions): Promise<GetGlobalModelListResponse>;
     /**
-     * Get attribute tree
+     * Retrieves the adjustment rate that converts CB stock price into local-warehouse price for a specific shop.
      *
-     * Use this API to get attribute tree for a category.
-     *
-     * @param params - Parameters for getting attribute tree
-     * @param params.category_id - Category ID
-     * @param params.language - Language for attribute names
-     *
-     * @returns Promise resolving to attribute tree response
-     *
-     * @example
-     * ```typescript
-     * const attributes = await sdk.globalProduct.getAttributeTree({
-     *   category_id: 100182,
-     *   language: "en"
-     * });
-     * ```
+     * @param {GetLocalAdjustmentRateRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetLocalAdjustmentRateResponse>} Promise resolving to the response
      */
-    getAttributeTree(params: GetGlobalAttributeTreeParams): Promise<GetGlobalAttributeTreeResponse>;
+    getLocalAdjustmentRate(params: GetLocalAdjustmentRateRequest, options?: RequestOptions): Promise<GetLocalAdjustmentRateResponse>;
     /**
-     * Get brand list
+     * Get publish task result for global item. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get brand list for a category.
-     *
-     * @param params - Parameters for getting brand list
-     * @returns Promise resolving to brand list response
-     *
-     * @example
-     * ```typescript
-     * const brands = await sdk.globalProduct.getBrandList({
-     *   category_id: 100182,
-     *   page_size: 20
-     * });
-     * ```
+     * @param {GetPublishTaskResultRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPublishTaskResultResponse>} Promise resolving to the response
      */
-    getBrandList(params: GetGlobalBrandListParams): Promise<GetGlobalBrandListResponse>;
+    getPublishTaskResult(params: GetPublishTaskResultRequest, options?: RequestOptions): Promise<GetPublishTaskResultResponse>;
     /**
-     * Get category recommendation
+     * Get publishable shop list for global item. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get category recommendations based on item name.
-     *
-     * @param params - Parameters for getting category recommendation
-     * @param params.global_item_name - Global item name
-     *
-     * @returns Promise resolving to category recommendation response
-     *
-     * @example
-     * ```typescript
-     * const recommendations = await sdk.globalProduct.categoryRecommend({
-     *   global_item_name: "iPhone Case"
-     * });
-     * ```
+     * @param {GetPublishableShopRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPublishableShopResponse>} Promise resolving to the response
      */
-    categoryRecommend(params: GlobalCategoryRecommendParams): Promise<GlobalCategoryRecommendResponse>;
+    getPublishableShop(params: GetPublishableShopRequest, options?: RequestOptions): Promise<GetPublishableShopResponse>;
     /**
-     * Get global item limit
+     * Get published item list of global item. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get limits for a category (max images, videos, name length, etc.).
-     *
-     * @param params - Parameters for getting global item limit
-     * @param params.category_id - Category ID
-     *
-     * @returns Promise resolving to global item limit response
-     *
-     * @example
-     * ```typescript
-     * const limits = await sdk.globalProduct.getGlobalItemLimit({
-     *   category_id: 100182
-     * });
-     * ```
+     * @param {GetPublishedListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPublishedListResponse>} Promise resolving to the response
      */
-    getGlobalItemLimit(params: GetGlobalItemLimitParams): Promise<GetGlobalItemLimitResponse>;
+    getPublishedList(params: GetPublishedListRequest, options?: RequestOptions): Promise<GetPublishedListResponse>;
     /**
-     * Get publishable shop list
+     * Get recommend attributes. Only for China mainland sellers and Korean sellers.
      *
-     * Use this API to get list of shops where a global item can be published.
-     *
-     * @param params - Parameters for getting publishable shops
-     * @param params.global_item_id - Global item ID
-     *
-     * @returns Promise resolving to publishable shop list response
-     *
-     * @example
-     * ```typescript
-     * const shops = await sdk.globalProduct.getPublishableShop({
-     *   global_item_id: 123456
-     * });
-     * ```
+     * @param {GetRecommendAttributeRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetRecommendAttributeResponse>} Promise resolving to the response
      */
-    getPublishableShop(params: GetPublishableShopParams): Promise<GetPublishableShopResponse>;
+    getRecommendAttribute(params: GetRecommendAttributeRequest, options?: RequestOptions): Promise<GetRecommendAttributeResponse>;
     /**
-     * Get shop publishable status
+     * Get publishable shop list for global item in pages.
      *
-     * Use this API to check if shops can publish a specific global item.
-     *
-     * @param params - Parameters for getting shop publishable status
-     * @returns Promise resolving to shop publishable status response
-     *
-     * @example
-     * ```typescript
-     * const status = await sdk.globalProduct.getShopPublishableStatus({
-     *   global_item_id: 123456,
-     *   shop_id_list: [67890, 67891]
-     * });
-     * ```
+     * @param {GetShopPublishableStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShopPublishableStatusResponse>} Promise resolving to the response
      */
-    getShopPublishableStatus(params: GetShopPublishableStatusParams): Promise<GetShopPublishableStatusResponse>;
+    getShopPublishableStatus(params: GetShopPublishableStatusRequest, options?: RequestOptions): Promise<GetShopPublishableStatusResponse>;
     /**
-     * Create publish task
+     * Get new size chart detail
      *
-     * Use this API to create a task to publish a global item to multiple shops.
-     *
-     * @param params - Parameters for creating publish task
-     * @returns Promise resolving to create publish task response
-     *
-     * @example
-     * ```typescript
-     * const task = await sdk.globalProduct.createPublishTask({
-     *   global_item_id: 123456,
-     *   shop_list: [
-     *     { shop_id: 67890 },
-     *     { shop_id: 67891 }
-     *   ]
-     * });
-     * ```
+     * @param {GetSizeChartDetailRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetSizeChartDetailResponse>} Promise resolving to the response
      */
-    createPublishTask(params: CreatePublishTaskParams): Promise<CreatePublishTaskResponse>;
-    /**
-     * Get publish task result
-     *
-     * Use this API to get the result of a publish task.
-     *
-     * @param params - Parameters for getting publish task result
-     * @param params.publish_task_id - Publish task ID
-     *
-     * @returns Promise resolving to publish task result response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.getPublishTaskResult({
-     *   publish_task_id: "task123"
-     * });
-     * ```
-     */
-    getPublishTaskResult(params: GetPublishTaskResultParams): Promise<GetPublishTaskResultResponse>;
-    /**
-     * Get published list
-     *
-     * Use this API to get list of shops where a global item has been published.
-     *
-     * @param params - Parameters for getting published list
-     * @param params.global_item_id - Global item ID
-     *
-     * @returns Promise resolving to published list response
-     *
-     * @example
-     * ```typescript
-     * const published = await sdk.globalProduct.getPublishedList({
-     *   global_item_id: 123456
-     * });
-     * ```
-     */
-    getPublishedList(params: GetPublishedListParams): Promise<GetPublishedListResponse>;
-    /**
-     * Get global item ID by shop item ID
-     *
-     * Use this API to get the global item ID from a shop item ID.
-     *
-     * @param params - Parameters for getting global item ID
-     * @param params.shop_id - Shop ID
-     * @param params.item_id - Item ID in the shop
-     *
-     * @returns Promise resolving to global item ID response
-     *
-     * @example
-     * ```typescript
-     * const globalId = await sdk.globalProduct.getGlobalItemId({
-     *   shop_id: 67890,
-     *   item_id: 123456
-     * });
-     * ```
-     */
-    getGlobalItemId(params: GetGlobalItemIdParams): Promise<GetGlobalItemIdResponse>;
-    /**
-     * Get recommended attributes
-     *
-     * Use this API to get recommended attributes for a global item.
-     *
-     * @param params - Parameters for getting recommended attributes
-     * @param params.global_item_id - Global item ID
-     *
-     * @returns Promise resolving to recommended attributes response
-     *
-     * @example
-     * ```typescript
-     * const attributes = await sdk.globalProduct.getRecommendAttribute({
-     *   global_item_id: 123456
-     * });
-     * ```
-     */
-    getRecommendAttribute(params: GetGlobalRecommendAttributeParams): Promise<GetGlobalRecommendAttributeResponse>;
-    /**
-     * Search global attribute value list
-     *
-     * Use this API to search for attribute values.
-     *
-     * @param params - Parameters for searching attribute values
-     * @returns Promise resolving to search attribute value list response
-     *
-     * @example
-     * ```typescript
-     * const values = await sdk.globalProduct.searchGlobalAttributeValueList({
-     *   category_id: 100182,
-     *   attribute_id: 1000,
-     *   keyword: "cotton"
-     * });
-     * ```
-     */
-    searchGlobalAttributeValueList(params: SearchGlobalAttributeValueListParams): Promise<SearchGlobalAttributeValueListResponse>;
-    /**
-     * Get variations
-     *
-     * Use this API to get variation information for a global item.
-     *
-     * @param params - Parameters for getting variations
-     * @param params.global_item_id - Global item ID
-     *
-     * @returns Promise resolving to variations response
-     *
-     * @example
-     * ```typescript
-     * const variations = await sdk.globalProduct.getVariations({
-     *   global_item_id: 123456
-     * });
-     * ```
-     */
-    getVariations(params: GetGlobalVariationsParams): Promise<GetGlobalVariationsResponse>;
-    /**
-     * Set sync field
-     *
-     * Use this API to set which fields should sync between global item and shop items.
-     *
-     * @param params - Parameters for setting sync field
-     * @returns Promise resolving to set sync field response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.setSyncField({
-     *   global_item_id: 123456,
-     *   shop_list: [{
-     *     shop_id: 67890,
-     *     sync_field_list: ["name", "price", "stock"]
-     *   }]
-     * });
-     * ```
-     */
-    setSyncField(params: SetSyncFieldParams): Promise<SetSyncFieldResponse>;
-    /**
-     * Get local adjustment rate
-     *
-     * Use this API to get local price adjustment rates for shops.
-     *
-     * @param params - Parameters for getting local adjustment rate
-     * @returns Promise resolving to local adjustment rate response
-     *
-     * @example
-     * ```typescript
-     * const rates = await sdk.globalProduct.getLocalAdjustmentRate({
-     *   global_item_id: 123456,
-     *   shop_id_list: [67890, 67891]
-     * });
-     * ```
-     */
-    getLocalAdjustmentRate(params: GetLocalAdjustmentRateParams): Promise<GetLocalAdjustmentRateResponse>;
-    /**
-     * Update local adjustment rate
-     *
-     * Use this API to update local price adjustment rates for shops.
-     *
-     * @param params - Parameters for updating local adjustment rate
-     * @returns Promise resolving to update local adjustment rate response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updateLocalAdjustmentRate({
-     *   global_item_id: 123456,
-     *   adjustment_rate_list: [{
-     *     shop_id: 67890,
-     *     adjustment_rate: 10.5
-     *   }]
-     * });
-     * ```
-     */
-    updateLocalAdjustmentRate(params: UpdateLocalAdjustmentRateParams): Promise<UpdateLocalAdjustmentRateResponse>;
+    getSizeChartDetail(params: GetSizeChartDetailRequest, options?: RequestOptions): Promise<GetSizeChartDetailResponse>;
     /**
      * Get size chart list
      *
-     * Use this API to get list of size charts.
-     *
-     * @param params - Parameters for getting size chart list
-     * @returns Promise resolving to size chart list response
-     *
-     * @example
-     * ```typescript
-     * const sizeCharts = await sdk.globalProduct.getSizeChartList({
-     *   page_size: 20
-     * });
-     * ```
+     * @param {GetSizeChartListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetSizeChartListResponse>} Promise resolving to the response
      */
-    getSizeChartList(params: GetGlobalSizeChartListParams): Promise<GetGlobalSizeChartListResponse>;
+    getSizeChartList(params: GetSizeChartListRequest, options?: RequestOptions): Promise<GetSizeChartListResponse>;
     /**
-     * Get size chart detail
+     * Get the standardized tier variation defined by Shopee, which is currently a three-layer tree structure. The top layer is variations, the second layer is groups, groups are used to divide options, and the third layer is options.
      *
-     * Use this API to get detailed information of a size chart.
-     *
-     * @param params - Parameters for getting size chart detail
-     * @param params.size_chart_id - Size chart ID
-     *
-     * @returns Promise resolving to size chart detail response
-     *
-     * @example
-     * ```typescript
-     * const sizeChart = await sdk.globalProduct.getSizeChartDetail({
-     *   size_chart_id: "chart123"
-     * });
-     * ```
+     * @param {GetVariationsRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetVariationsResponse>} Promise resolving to the response
      */
-    getSizeChartDetail(params: GetGlobalSizeChartDetailParams): Promise<GetGlobalSizeChartDetailResponse>;
+    getVariations(params: GetVariationsRequest, options?: RequestOptions): Promise<GetVariationsResponse>;
     /**
-     * Update size chart
+     * Only for China mainland sellers and Korean sellers. If you only define color, it is one tier, if you define color and size, it is two tier. Support two tier structures at most. This API can change no tier to one tier, no tier to two tier, one tier to two tier, two tier to one tier, one tier to no tier, two tier to no tier. Please create variants after an interval of 5 seconds after creating an item, as there may be a delay.
      *
-     * Use this API to update a size chart.
-     *
-     * @param params - Parameters for updating size chart
-     * @returns Promise resolving to update size chart response
-     *
-     * @example
-     * ```typescript
-     * const result = await sdk.globalProduct.updateSizeChart({
-     *   size_chart_id: "chart123",
-     *   size_chart_name: "Updated Size Chart",
-     *   size_chart_table: {
-     *     header: ["Size", "Chest", "Length"],
-     *     rows: [
-     *       ["S", "90cm", "60cm"],
-     *       ["M", "95cm", "65cm"]
-     *     ]
-     *   }
-     * });
-     * ```
+     * @param {InitTierVariationRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<InitTierVariationResponse>} Promise resolving to the response
      */
-    updateSizeChart(params: UpdateSizeChartParams): Promise<UpdateSizeChartResponse>;
+    initTierVariation(params: InitTierVariationRequest, options?: RequestOptions): Promise<InitTierVariationResponse>;
     /**
-     * Check size chart support
+     * this api is for searching attribute value list for attribute with support_search_value flag
      *
-     * Use this API to check if a category supports size charts.
-     *
-     * @param params - Parameters for checking size chart support
-     * @param params.category_id - Category ID
-     *
-     * @returns Promise resolving to size chart support response
-     *
-     * @example
-     * ```typescript
-     * const support = await sdk.globalProduct.supportSizeChart({
-     *   category_id: 100182
-     * });
-     * ```
+     * @param {SearchGlobalAttributeValueListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SearchGlobalAttributeValueListResponse>} Promise resolving to the response
      */
-    supportSizeChart(params: SupportSizeChartParams): Promise<SupportSizeChartResponse>;
+    searchGlobalAttributeValueList(params: SearchGlobalAttributeValueListRequest, options?: RequestOptions): Promise<SearchGlobalAttributeValueListResponse>;
+    /**
+     * Set auto sync field. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {SetSyncFieldRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetSyncFieldResponse>} Promise resolving to the response
+     */
+    setSyncField(params: SetSyncFieldRequest, options?: RequestOptions): Promise<SetSyncFieldResponse>;
+    /**
+     * Get category support size chart. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {SupportSizeChartRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SupportSizeChartResponse>} Promise resolving to the response
+     */
+    supportSizeChart(params: SupportSizeChartRequest, options?: RequestOptions): Promise<SupportSizeChartResponse>;
+    /**
+     * Update global item. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {UpdateGlobalItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateGlobalItemResponse>} Promise resolving to the response
+     */
+    updateGlobalItem(params: UpdateGlobalItemRequest, options?: RequestOptions): Promise<UpdateGlobalItemResponse>;
+    /**
+     * Update global model. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {UpdateGlobalModelRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateGlobalModelResponse>} Promise resolving to the response
+     */
+    updateGlobalModel(params: UpdateGlobalModelRequest, options?: RequestOptions): Promise<UpdateGlobalModelResponse>;
+    /**
+     * Update global price. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {UpdatePriceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdatePriceResponse>} Promise resolving to the response
+     */
+    updatePrice(params: UpdatePriceRequest, options?: RequestOptions): Promise<UpdatePriceResponse>;
+    /**
+     * Update size chart for global item. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {UpdateSizeChartRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateSizeChartResponse>} Promise resolving to the response
+     */
+    updateSizeChart(params: UpdateSizeChartRequest, options?: RequestOptions): Promise<UpdateSizeChartResponse>;
+    /**
+     * Update global stock. Only for China mainland sellers and Korean sellers.
+     *
+     * @param {UpdateStockRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateStockResponse>} Promise resolving to the response
+     */
+    updateStock(params: UpdateStockRequest, options?: RequestOptions): Promise<UpdateStockResponse>;
+    /**
+     * Update global product tier variation. Only for China mainland sellers and Korean sellers.This api can only be used without changing the tier structure, you can add options, delete options, and update the option image by this api.
+     *
+     * @param {UpdateTierVariationRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateTierVariationResponse>} Promise resolving to the response
+     */
+    updateTierVariation(params: UpdateTierVariationRequest, options?: RequestOptions): Promise<UpdateTierVariationResponse>;
 }

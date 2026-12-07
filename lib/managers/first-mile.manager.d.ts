@@ -1,150 +1,151 @@
+import { BindCourierDeliveryFirstMileTrackingNumberRequest, BindCourierDeliveryFirstMileTrackingNumberResponse, BindFirstMileTrackingNumberRequest, BindFirstMileTrackingNumberResponse, CancelCourierDeliveryFirstMileTrackingNumberRequest, CancelCourierDeliveryFirstMileTrackingNumberResponse, GenerateAndBindFirstMileTrackingNumberRequest, GenerateAndBindFirstMileTrackingNumberResponse, GenerateFirstMileTrackingNumberRequest, GenerateFirstMileTrackingNumberResponse, GetChannelListRequest, GetChannelListResponse, GetCourierDeliveryChannelListRequest, GetCourierDeliveryChannelListResponse, GetCourierDeliveryDetailRequest, GetCourierDeliveryDetailResponse, GetCourierDeliveryTrackingNumberListRequest, GetCourierDeliveryTrackingNumberListResponse, GetCourierDeliveryWaybillRequest, GetCourierDeliveryWaybillResponse, GetDetailRequest, GetDetailResponse, GetTrackingNumberListRequest, GetTrackingNumberListResponse, GetTransitWarehouseListRequest, GetTransitWarehouseListResponse, GetUnbindOrderListRequest, GetUnbindOrderListResponse, GetWaybillRequest, GetWaybillResponse, GetWaybillFilelinkRequest, GetWaybillFilelinkResponse, UnbindFirstMileTrackingNumberRequest, UnbindFirstMileTrackingNumberResponse, UnbindFirstMileTrackingNumberAllRequest, UnbindFirstMileTrackingNumberAllResponse } from "../schemas/first-mile.js";
 import { ShopeeConfig } from "../sdk.js";
 import { BaseManager } from "./base.manager.js";
-import { BindCourierDeliveryFirstMileTrackingNumberParams, BindCourierDeliveryFirstMileTrackingNumberResponse, BindFirstMileTrackingNumberParams, BindFirstMileTrackingNumberResponse, GenerateAndBindFirstMileTrackingNumberParams, GenerateAndBindFirstMileTrackingNumberResponse, GenerateFirstMileTrackingNumberParams, GenerateFirstMileTrackingNumberResponse, GetChannelListParams, GetChannelListResponse, GetCourierDeliveryChannelListParams, GetCourierDeliveryChannelListResponse, GetCourierDeliveryDetailParams, GetCourierDeliveryDetailResponse, GetCourierDeliveryTrackingNumberListParams, GetCourierDeliveryTrackingNumberListResponse, GetCourierDeliveryWaybillParams, GetCourierDeliveryWaybillResponse, GetDetailParams, GetDetailResponse, GetTrackingNumberListParams, GetTrackingNumberListResponse, GetTransitWarehouseListParams, GetTransitWarehouseListResponse, GetUnbindOrderListParams, GetUnbindOrderListResponse, GetWaybillParams, GetWaybillResponse, UnbindFirstMileTrackingNumberParams, UnbindFirstMileTrackingNumberResponse, UnbindFirstMileTrackingNumberAllParams, UnbindFirstMileTrackingNumberAllResponse } from "../schemas/first-mile.js";
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class FirstMileManager extends BaseManager {
     constructor(config: ShopeeConfig);
     /**
      * Use this api to bind first mile tracking number for courier delivery method.
      *
-     * @param params - Parameters for binding courier delivery first mile tracking number
-     * @returns A promise that resolves to the bind response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.bind_courier_delivery_first_mile_tracking_number
+     * @param {BindCourierDeliveryFirstMileTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BindCourierDeliveryFirstMileTrackingNumberResponse>} Promise resolving to the response
      */
-    bindCourierDeliveryFirstMileTrackingNumber(params: BindCourierDeliveryFirstMileTrackingNumberParams): Promise<BindCourierDeliveryFirstMileTrackingNumberResponse>;
+    bindCourierDeliveryFirstMileTrackingNumber(params: BindCourierDeliveryFirstMileTrackingNumberRequest, options?: RequestOptions): Promise<BindCourierDeliveryFirstMileTrackingNumberResponse>;
     /**
      * Use this api to bind first mile tracking number.
      *
-     * @param params - Parameters for binding first mile tracking number
-     * @returns A promise that resolves to the bind response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.bind_first_mile_tracking_number
+     * @param {BindFirstMileTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BindFirstMileTrackingNumberResponse>} Promise resolving to the response
      */
-    bindFirstMileTrackingNumber(params: BindFirstMileTrackingNumberParams): Promise<BindFirstMileTrackingNumberResponse>;
+    bindFirstMileTrackingNumber(params: BindFirstMileTrackingNumberRequest, options?: RequestOptions): Promise<BindFirstMileTrackingNumberResponse>;
+    /**
+     * Use this api to cancel first mile tracking number for courier delivery method.
+     *
+     * @param {CancelCourierDeliveryFirstMileTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CancelCourierDeliveryFirstMileTrackingNumberResponse>} Promise resolving to the response
+     */
+    cancelCourierDeliveryFirstMileTrackingNumber(params: CancelCourierDeliveryFirstMileTrackingNumberRequest, options?: RequestOptions): Promise<CancelCourierDeliveryFirstMileTrackingNumberResponse>;
     /**
      * Use this api to generate first mile tracking number for courier delivery method.
      *
-     * @param params - Parameters for generating and binding first mile tracking number
-     * @returns A promise that resolves to the generate and bind response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.generate_and_bind_first_mile_tracking_number
+     * @param {GenerateAndBindFirstMileTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GenerateAndBindFirstMileTrackingNumberResponse>} Promise resolving to the response
      */
-    generateAndBindFirstMileTrackingNumber(params: GenerateAndBindFirstMileTrackingNumberParams): Promise<GenerateAndBindFirstMileTrackingNumberResponse>;
+    generateAndBindFirstMileTrackingNumber(params: GenerateAndBindFirstMileTrackingNumberRequest, options?: RequestOptions): Promise<GenerateAndBindFirstMileTrackingNumberResponse>;
     /**
      * Use this api to generate first mile tracking number.
      *
-     * @param params - Parameters for generating first mile tracking number
-     * @returns A promise that resolves to the generate response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.generate_first_mile_tracking_number
+     * @param {GenerateFirstMileTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GenerateFirstMileTrackingNumberResponse>} Promise resolving to the response
      */
-    generateFirstMileTrackingNumber(params: GenerateFirstMileTrackingNumberParams): Promise<GenerateFirstMileTrackingNumberResponse>;
+    generateFirstMileTrackingNumber(params: GenerateFirstMileTrackingNumberRequest, options?: RequestOptions): Promise<GenerateFirstMileTrackingNumberResponse>;
     /**
      * Use this api to get first mile channel list.
      *
-     * @param params - Parameters for getting channel list (optional region filter)
-     * @returns A promise that resolves to the channel list response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_channel_list
+     * @param {GetChannelListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetChannelListResponse>} Promise resolving to the response
      */
-    getChannelList(params?: GetChannelListParams): Promise<GetChannelListResponse>;
+    getChannelList(params?: GetChannelListRequest, options?: RequestOptions): Promise<GetChannelListResponse>;
     /**
      * Use this api to get courier information for courier delivery method.
      *
-     * @param params - Parameters for getting courier delivery channel list (optional region filter)
-     * @returns A promise that resolves to the courier delivery channel list response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_courier_delivery_channel_list
+     * @param {GetCourierDeliveryChannelListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetCourierDeliveryChannelListResponse>} Promise resolving to the response
      */
-    getCourierDeliveryChannelList(params?: GetCourierDeliveryChannelListParams): Promise<GetCourierDeliveryChannelListResponse>;
+    getCourierDeliveryChannelList(params?: GetCourierDeliveryChannelListRequest, options?: RequestOptions): Promise<GetCourierDeliveryChannelListResponse>;
     /**
      * Use this api to get first mile detail for courier delivery method.
      *
-     * @param params - Parameters for getting courier delivery detail
-     * @returns A promise that resolves to the courier delivery detail response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_courier_delivery_detail
+     * @param {GetCourierDeliveryDetailRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetCourierDeliveryDetailResponse>} Promise resolving to the response
      */
-    getCourierDeliveryDetail(params: GetCourierDeliveryDetailParams): Promise<GetCourierDeliveryDetailResponse>;
+    getCourierDeliveryDetail(params: GetCourierDeliveryDetailRequest, options?: RequestOptions): Promise<GetCourierDeliveryDetailResponse>;
     /**
      * Use this api to get tracking number for courier delivery method.
      *
-     * @param params - Parameters for getting courier delivery tracking number list
-     * @returns A promise that resolves to the courier delivery tracking number list response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_courier_delivery_tracking_number_list
+     * @param {GetCourierDeliveryTrackingNumberListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetCourierDeliveryTrackingNumberListResponse>} Promise resolving to the response
      */
-    getCourierDeliveryTrackingNumberList(params: GetCourierDeliveryTrackingNumberListParams): Promise<GetCourierDeliveryTrackingNumberListResponse>;
+    getCourierDeliveryTrackingNumberList(params?: GetCourierDeliveryTrackingNumberListRequest, options?: RequestOptions): Promise<GetCourierDeliveryTrackingNumberListResponse>;
     /**
      * Use this api to get first mile waybill file for courier delivery method.
      *
-     * @param params - Parameters for getting courier delivery waybill
-     * @returns A promise that resolves to the courier delivery waybill response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_courier_delivery_waybill
+     * @param {GetCourierDeliveryWaybillRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetCourierDeliveryWaybillResponse>} Promise resolving to the response
      */
-    getCourierDeliveryWaybill(params: GetCourierDeliveryWaybillParams): Promise<GetCourierDeliveryWaybillResponse>;
+    getCourierDeliveryWaybill(params: GetCourierDeliveryWaybillRequest, options?: RequestOptions): Promise<GetCourierDeliveryWaybillResponse>;
     /**
      * Use this api to get first mile detail.
      *
-     * @param params - Parameters for getting first mile detail
-     * @returns A promise that resolves to the first mile detail response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_detail
+     * @param {GetDetailRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetDetailResponse>} Promise resolving to the response
      */
-    getDetail(params: GetDetailParams): Promise<GetDetailResponse>;
+    getDetail(params: GetDetailRequest, options?: RequestOptions): Promise<GetDetailResponse>;
     /**
      * Use this api to get first mile tracking number list.
      *
-     * @param params - Parameters for getting tracking number list
-     * @returns A promise that resolves to the tracking number list response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_tracking_number_list
+     * @param {GetTrackingNumberListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTrackingNumberListResponse>} Promise resolving to the response
      */
-    getTrackingNumberList(params: GetTrackingNumberListParams): Promise<GetTrackingNumberListResponse>;
+    getTrackingNumberList(params: GetTrackingNumberListRequest, options?: RequestOptions): Promise<GetTrackingNumberListResponse>;
     /**
      * Use this api to get transit warehouse list which is used for first mile tracking number generation for courier delivery method.
      *
-     * @param params - Parameters for getting transit warehouse list (optional region filter)
-     * @returns A promise that resolves to the transit warehouse list response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_transit_warehouse_list
+     * @param {GetTransitWarehouseListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTransitWarehouseListResponse>} Promise resolving to the response
      */
-    getTransitWarehouseList(params?: GetTransitWarehouseListParams): Promise<GetTransitWarehouseListResponse>;
+    getTransitWarehouseList(params?: GetTransitWarehouseListRequest, options?: RequestOptions): Promise<GetTransitWarehouseListResponse>;
     /**
-     * Use this api to get unbind order list.
+     * Use this api to get unbind order list. It will only return orders unbound to first-mile that were created within the past 6 months.
      *
-     * @param params - Parameters for getting unbind order list
-     * @returns A promise that resolves to the unbind order list response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_unbind_order_list
+     * @param {GetUnbindOrderListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetUnbindOrderListResponse>} Promise resolving to the response
      */
-    getUnbindOrderList(params?: GetUnbindOrderListParams): Promise<GetUnbindOrderListResponse>;
+    getUnbindOrderList(params?: GetUnbindOrderListRequest, options?: RequestOptions): Promise<GetUnbindOrderListResponse>;
     /**
      * Use this api to get first mile waybill file.
      *
-     * @param params - Parameters for getting waybill
-     * @returns A promise that resolves to the waybill response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.get_waybill
+     * @param {GetWaybillRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetWaybillResponse>} Promise resolving to the response
      */
-    getWaybill(params: GetWaybillParams): Promise<GetWaybillResponse>;
+    getWaybill(params: GetWaybillRequest, options?: RequestOptions): Promise<GetWaybillResponse>;
+    /**
+     * Use this api to get first mile waybill file link.
+     *
+     * @param {GetWaybillFilelinkRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetWaybillFilelinkResponse>} Promise resolving to the response
+     */
+    getWaybillFilelink(params: GetWaybillFilelinkRequest, options?: RequestOptions): Promise<GetWaybillFilelinkResponse>;
     /**
      * Use this api to unbind first mile.
      *
-     * @param params - Parameters for unbinding first mile tracking number
-     * @returns A promise that resolves to the unbind response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.unbind_first_mile_tracking_number
+     * @param {UnbindFirstMileTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UnbindFirstMileTrackingNumberResponse>} Promise resolving to the response
      */
-    unbindFirstMileTrackingNumber(params: UnbindFirstMileTrackingNumberParams): Promise<UnbindFirstMileTrackingNumberResponse>;
+    unbindFirstMileTrackingNumber(params: UnbindFirstMileTrackingNumberRequest, options?: RequestOptions): Promise<UnbindFirstMileTrackingNumberResponse>;
     /**
      * Use this api to unbind orders from first mile tracking number or binding ID.
      *
-     * @param params - Parameters for unbinding all first mile tracking numbers
-     * @returns A promise that resolves to the unbind response
-     *
-     * @see https://open.shopee.com/documents/v2/v2.first_mile.unbind_first_mile_tracking_number_all
+     * @param {UnbindFirstMileTrackingNumberAllRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UnbindFirstMileTrackingNumberAllResponse>} Promise resolving to the response
      */
-    unbindFirstMileTrackingNumberAll(params: UnbindFirstMileTrackingNumberAllParams): Promise<UnbindFirstMileTrackingNumberAllResponse>;
+    unbindFirstMileTrackingNumberAll(params: UnbindFirstMileTrackingNumberAllRequest, options?: RequestOptions): Promise<UnbindFirstMileTrackingNumberAllResponse>;
 }

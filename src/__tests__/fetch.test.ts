@@ -471,7 +471,8 @@ describe("ShopeeFetch", () => {
       const [, options] = mockFetch.mock.calls[0];
       expect(options).toBeDefined();
       const userAgent = options!.headers!.get("user-agent");
-      expect(userAgent).toMatch(/^congminh1254\/shopee-sdk\/v\d+\.\d+\.\d+$/);
+      // expect(userAgent).toMatch(/^congminh1254\/shopee-sdk\/v\d+\.\d+\.\d+$/);
+      expect(userAgent).toMatch(/^shopee-sdk\/v\d+\.\d+\.\d+$/);
     });
 
     it("should include query parameters in URL", async () => {

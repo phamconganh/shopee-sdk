@@ -1,226 +1,155 @@
+import { GenerateIncomeReportRequest, GenerateIncomeReportResponse, GenerateIncomeStatementRequest, GenerateIncomeStatementResponse, GetBillingTransactionInfoRequest, GetBillingTransactionInfoResponse, GetEscrowDetailRequest, GetEscrowDetailResponse, GetEscrowDetailBatchRequest, GetEscrowDetailBatchResponse, GetEscrowListRequest, GetEscrowListResponse, GetIncomeDetailRequest, GetIncomeDetailResponse, GetIncomeOverviewRequest, GetIncomeOverviewResponse, GetIncomeReportRequest, GetIncomeReportResponse, GetIncomeStatementRequest, GetIncomeStatementResponse, GetItemInstallmentStatusRequest, GetItemInstallmentStatusResponse, GetPaymentMethodListRequest, GetPaymentMethodListResponse, GetPayoutDetailRequest, GetPayoutDetailResponse, GetPayoutInfoRequest, GetPayoutInfoResponse, GetShopInstallmentStatusRequest, GetShopInstallmentStatusResponse, GetWalletTransactionListRequest, GetWalletTransactionListResponse, SetItemInstallmentStatusRequest, SetItemInstallmentStatusResponse, SetShopInstallmentStatusRequest, SetShopInstallmentStatusResponse } from "../schemas/payment.js";
 import { ShopeeConfig } from "../sdk.js";
 import { BaseManager } from "./base.manager.js";
-import { GetEscrowDetailParams, GetEscrowDetailResponse, GetEscrowListParams, GetEscrowListResponse, GetEscrowDetailBatchParams, GetEscrowDetailBatchResponse, GetWalletTransactionListParams, GetWalletTransactionListResponse, GetPaymentMethodListResponse, GetShopInstallmentStatusResponse, SetShopInstallmentStatusParams, SetShopInstallmentStatusResponse, GetItemInstallmentStatusParams, GetItemInstallmentStatusResponse, SetItemInstallmentStatusParams, SetItemInstallmentStatusResponse, GenerateIncomeReportParams, GenerateIncomeReportResponse, GetIncomeReportParams, GetIncomeReportResponse, GenerateIncomeStatementParams, GenerateIncomeStatementResponse, GetIncomeStatementParams, GetIncomeStatementResponse, GetBillingTransactionInfoParams, GetBillingTransactionInfoResponse, GetPayoutDetailParams, GetPayoutDetailResponse, GetPayoutInfoParams, GetPayoutInfoResponse, GetIncomeDetailParams, GetIncomeDetailResponse, GetIncomeOverviewParams, GetIncomeOverviewResponse } from "../schemas/payment.js";
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class PaymentManager extends BaseManager {
     constructor(config: ShopeeConfig);
     /**
-     * Use this API to fetch the accounting detail of order.
-     *
-     * @param params - Parameters for getting escrow detail
-     * @param params.order_sn - Shopee's unique identifier for an order
-     *
-     * @returns A promise that resolves to the escrow detail response containing:
-     * - order_sn: Order identifier
-     * - buyer_user_name: Username of buyer
-     * - return_order_sn_list: List of return order numbers
-     * - order_income: Detailed breakdown of order income including:
-     *   - escrow_amount: Expected amount seller will receive
-     *   - buyer_total_amount: Total amount paid by buyer
-     *   - items: List of items with pricing details
-     *   - fees and adjustments: Various fees, taxes and adjustments
-     * - buyer_payment_info: Payment details from buyer's perspective
-     *
-     * @throws {Error} When the API request fails or returns an error:
-     * - error_param: Missing or invalid parameters
-     * - error_auth: Authentication or permission errors
-     * - error_server: Internal server errors
-     * - error_not_found: Order income details not found
-     */
-    getEscrowDetail(params: GetEscrowDetailParams): Promise<GetEscrowDetailResponse>;
-    /**
-     * Use this API to fetch the accounting list of order.
-     *
-     * @param params - Parameters for getting escrow list
-     * @param params.release_time_from - Query start time (timestamp)
-     * @param params.release_time_to - Query end time (timestamp)
-     * @param params.page_size - Number of pages returned, max: 100, default: 40
-     * @param params.page_no - The page number, min: 1, default: 1
-     *
-     * @returns A promise that resolves to the escrow list response containing:
-     * - escrow_list: List of escrow orders with order_sn, payout_amount, and escrow_release_time
-     * - more: Indicates whether there are more pages
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getEscrowList(params: GetEscrowListParams): Promise<GetEscrowListResponse>;
-    /**
-     * Use this API to fetch the details of order income by batch.
-     *
-     * @param params - Parameters for getting escrow detail batch
-     * @param params.order_sn_list - List of order SNs, limit [1,50]. Recommended 1-20 orders per request
-     *
-     * @returns A promise that resolves to the escrow detail batch response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getEscrowDetailBatch(params: GetEscrowDetailBatchParams): Promise<GetEscrowDetailBatchResponse>;
-    /**
-     * Use this API to get the transaction records of wallet. Only applicable for local shops.
-     *
-     * @param params - Parameters for getting wallet transaction list
-     * @param params.create_time_from - The start time of the query (timestamp)
-     * @param params.create_time_to - The end time of the query (timestamp)
-     * @param params.page_no - Offset for pagination, start from 0
-     * @param params.page_size - The number of records returned per page, min 1, max 100, default 40
-     * @param params.transaction_type - Transaction types filter
-     *
-     * @returns A promise that resolves to the wallet transaction list response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getWalletTransactionList(params: GetWalletTransactionListParams): Promise<GetWalletTransactionListResponse>;
-    /**
-     * Obtain payment method (no authentication required).
-     *
-     * @returns A promise that resolves to the payment method list response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getPaymentMethodList(): Promise<GetPaymentMethodListResponse>;
-    /**
-     * Get the installment state of shop.
-     *
-     * @returns A promise that resolves to the shop installment status response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getShopInstallmentStatus(): Promise<GetShopInstallmentStatusResponse>;
-    /**
-     * Sets the staging capability of shop level.
-     *
-     * @param params - Parameters for setting shop installment status
-     * @param params.installment_status - Installment status: 1=enable, 0=disable
-     *
-     * @returns A promise that resolves to the set shop installment status response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    setShopInstallmentStatus(params: SetShopInstallmentStatusParams): Promise<SetShopInstallmentStatusResponse>;
-    /**
-     * Get item installment tenures. Only for TH、TW.
-     *
-     * @param params - Parameters for getting item installment status
-     * @param params.item_id_list - List of item IDs
-     *
-     * @returns A promise that resolves to the item installment status response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getItemInstallmentStatus(params: GetItemInstallmentStatusParams): Promise<GetItemInstallmentStatusResponse>;
-    /**
-     * Set item installment. Only for TH、TW.
-     *
-     * @param params - Parameters for setting item installment status
-     * @param params.item_id_list - List of item IDs
-     * @param params.tenure_list - List of tenure months to enable
-     *
-     * @returns A promise that resolves to the set item installment status response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    setItemInstallmentStatus(params: SetItemInstallmentStatusParams): Promise<SetItemInstallmentStatusResponse>;
-    /**
      * Trigger income report generation.
      *
-     * @param params - Parameters for generating income report
-     * @param params.start_time - Start time for the report (timestamp)
-     * @param params.end_time - End time for the report (timestamp)
-     * @param params.currency - Currency for the report
-     *
-     * @returns A promise that resolves to the generate income report response
-     *
-     * @throws {Error} When the API request fails or returns an error
+     * @param {GenerateIncomeReportRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GenerateIncomeReportResponse>} Promise resolving to the response
      */
-    generateIncomeReport(params: GenerateIncomeReportParams): Promise<GenerateIncomeReportResponse>;
-    /**
-     * To query income report status and provide file link if the income report is ready to be downloaded.
-     *
-     * @param params - Parameters for getting income report
-     * @param params.income_report_id - Income report ID
-     *
-     * @returns A promise that resolves to the get income report response
-     *
-     * @throws {Error} When the API request fails or returns an error
-     */
-    getIncomeReport(params: GetIncomeReportParams): Promise<GetIncomeReportResponse>;
+    generateIncomeReport(params: GenerateIncomeReportRequest, options?: RequestOptions): Promise<GenerateIncomeReportResponse>;
     /**
      * Trigger income statement generation.
      *
-     * @param params - Parameters for generating income statement
-     * @param params.start_time - Start time for the statement (timestamp)
-     * @param params.end_time - End time for the statement (timestamp)
-     *
-     * @returns A promise that resolves to the generate income statement response
-     *
-     * @throws {Error} When the API request fails or returns an error
+     * @param {GenerateIncomeStatementRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GenerateIncomeStatementResponse>} Promise resolving to the response
      */
-    generateIncomeStatement(params: GenerateIncomeStatementParams): Promise<GenerateIncomeStatementResponse>;
+    generateIncomeStatement(params: GenerateIncomeStatementRequest, options?: RequestOptions): Promise<GenerateIncomeStatementResponse>;
+    /**
+     * This API is applicable for Cross Border (CB) sellers only to get the detailed payout transaction data, both released and to-be released transaction can be found in here
+     *
+     * @param {GetBillingTransactionInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBillingTransactionInfoResponse>} Promise resolving to the response
+     */
+    getBillingTransactionInfo(params: GetBillingTransactionInfoRequest, options?: RequestOptions): Promise<GetBillingTransactionInfoResponse>;
+    /**
+     * Use this API to fetch the accounting detail of order.
+     *
+     * @param {GetEscrowDetailRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetEscrowDetailResponse>} Promise resolving to the response
+     */
+    getEscrowDetail(params: GetEscrowDetailRequest, options?: RequestOptions): Promise<GetEscrowDetailResponse>;
+    /**
+     * Use this API to fetch the details of order income by batch.
+     *
+     * @param {GetEscrowDetailBatchRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetEscrowDetailBatchResponse>} Promise resolving to the response
+     */
+    getEscrowDetailBatch(params: GetEscrowDetailBatchRequest, options?: RequestOptions): Promise<GetEscrowDetailBatchResponse>;
+    /**
+     * Use this API to fetch the accounting list of order.
+     *
+     * @param {GetEscrowListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetEscrowListResponse>} Promise resolving to the response
+     */
+    getEscrowList(params: GetEscrowListRequest, options?: RequestOptions): Promise<GetEscrowListResponse>;
+    /**
+     * Retrieves detailed order-level income information across various income statuses for a specified time period. This API enables partners to display granular transaction-level income data consistent with Seller Center’s “Income Details” view, segmented by income status and payout stage.
+     *
+     * The API dynamically adapts data fields based on the seller’s shop type (Local or Cross Border) and the selected income status (e.g., Pending, To Release, Released).
+     *
+     * @param {GetIncomeDetailRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetIncomeDetailResponse>} Promise resolving to the response
+     */
+    getIncomeDetail(params: GetIncomeDetailRequest, options?: RequestOptions): Promise<GetIncomeDetailResponse>;
+    /**
+     * Retrieves a consolidated snapshot of the seller’s income amounts categorized by income status for a specified shop. This API provides a holistic overview similar to Seller Center’s “Income Overview” section, allowing external systems to reflect the same current payout view.
+     *
+     * Data is dynamically determined based on the shop type (Local or Cross Border) and the income status requested. Historical income results are not retrievable, providing consistent information as Seller Centre.
+     *
+     * @param {GetIncomeOverviewRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetIncomeOverviewResponse>} Promise resolving to the response
+     */
+    getIncomeOverview(params?: GetIncomeOverviewRequest, options?: RequestOptions): Promise<GetIncomeOverviewResponse>;
+    /**
+     * To query income report status and provide file link if the income report is ready to be downloaded.
+     *
+     * @param {GetIncomeReportRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetIncomeReportResponse>} Promise resolving to the response
+     */
+    getIncomeReport(params: GetIncomeReportRequest, options?: RequestOptions): Promise<GetIncomeReportResponse>;
     /**
      * To query income statement status and provide file link if the income statement is ready to be downloaded.
      *
-     * @param params - Parameters for getting income statement
-     * @param params.income_statement_id - Income statement ID
-     *
-     * @returns A promise that resolves to the get income statement response
-     *
-     * @throws {Error} When the API request fails or returns an error
+     * @param {GetIncomeStatementRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetIncomeStatementResponse>} Promise resolving to the response
      */
-    getIncomeStatement(params: GetIncomeStatementParams): Promise<GetIncomeStatementResponse>;
+    getIncomeStatement(params: GetIncomeStatementRequest, options?: RequestOptions): Promise<GetIncomeStatementResponse>;
     /**
-     * This API is applicable for Cross Border (CB) sellers only to get the detailed payout transaction data,
-     * both released and to-be released transaction can be found in here.
+     * Get item installment tenures.Only for TH、TW.
      *
-     * @param params - Parameters for getting billing transaction info
-     * @param params.billing_transaction_info_type - Billing transaction info type
-     * @param params.encrypted_payout_ids - Encrypted payout IDs (optional)
-     * @param params.cursor - Cursor for pagination
-     * @param params.page_size - Page size, max 100
-     *
-     * @returns A promise that resolves to the billing transaction info response
-     *
-     * @throws {Error} When the API request fails or returns an error
+     * @param {GetItemInstallmentStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetItemInstallmentStatusResponse>} Promise resolving to the response
      */
-    getBillingTransactionInfo(params: GetBillingTransactionInfoParams): Promise<GetBillingTransactionInfoResponse>;
+    getItemInstallmentStatus(params: GetItemInstallmentStatusRequest, options?: RequestOptions): Promise<GetItemInstallmentStatusResponse>;
     /**
-     * This API is applicable for Cross Border (CB) sellers only to get the shop's payout data.
-     * @deprecated Use getPayoutInfo instead
+     * Obtain payment method (no authentication required)
      *
-     * @param params - Parameters for getting payout detail
-     * @param params.payout_time_from - Payout time from (timestamp)
-     * @param params.payout_time_to - Payout time to (timestamp)
-     * @param params.page_no - Page number, default 1
-     * @param params.page_size - Page size, max 100, default 40
-     *
-     * @returns A promise that resolves to the payout detail response
-     *
-     * @throws {Error} When the API request fails or returns an error
+     * @param {GetPaymentMethodListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPaymentMethodListResponse>} Promise resolving to the response
      */
-    getPayoutDetail(params: GetPayoutDetailParams): Promise<GetPayoutDetailResponse>;
+    getPaymentMethodList(params?: GetPaymentMethodListRequest, options?: RequestOptions): Promise<GetPaymentMethodListResponse>;
     /**
-     * This is a new API which applicable for Cross Border (CB) sellers only to get the shop's payout data,
-     * will be used for the original API v2.get_payout_details replacement.
+     * This API is applicable for Cross Border (CB) sellers only to get the shop's payout data, such as the payout amount, currency, FX rate, the payout's associated order income and adjustment records etc.
      *
-     * @param params - Parameters for getting payout info
-     * @param params.payout_time_from - Payout time from (timestamp)
-     * @param params.payout_time_to - Payout time to (timestamp)
-     * @param params.page_no - Page number, default 1
-     * @param params.page_size - Page size, max 100, default 40
-     *
-     * @returns A promise that resolves to the payout info response
-     *
-     * @throws {Error} When the API request fails or returns an error
+     * @param {GetPayoutDetailRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPayoutDetailResponse>} Promise resolving to the response
      */
-    getPayoutInfo(params: GetPayoutInfoParams): Promise<GetPayoutInfoResponse>;
+    getPayoutDetail(params: GetPayoutDetailRequest, options?: RequestOptions): Promise<GetPayoutDetailResponse>;
     /**
-     * Retrieves detailed order-level income information across various income statuses for a specified time period.
+     * This is a new API which applicable for Cross Border (CB) sellers only to get the shop's payout data, will be used for the original API v2.get_payout_details replacement, we provide data such as the payout amount, currency, FX rate, the payout's associated order income and adjustment records etc.
      *
-     * @param params - Parameters for getting income details
+     * @param {GetPayoutInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPayoutInfoResponse>} Promise resolving to the response
      */
-    getIncomeDetail(params: GetIncomeDetailParams): Promise<GetIncomeDetailResponse>;
+    getPayoutInfo(params: GetPayoutInfoRequest, options?: RequestOptions): Promise<GetPayoutInfoResponse>;
     /**
-     * Retrieves a consolidated snapshot of the seller's income amounts categorized by income status for a specified shop.
+     * Get the installment state of shop.
      *
-     * @param params - Optional parameters for getting income overview
+     * @param {GetShopInstallmentStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShopInstallmentStatusResponse>} Promise resolving to the response
      */
-    getIncomeOverview(params?: GetIncomeOverviewParams): Promise<GetIncomeOverviewResponse>;
+    getShopInstallmentStatus(params?: GetShopInstallmentStatusRequest, options?: RequestOptions): Promise<GetShopInstallmentStatusResponse>;
+    /**
+     * Use this API to get the transaction records of wallet. Only applicable for local shops
+     *
+     * @param {GetWalletTransactionListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetWalletTransactionListResponse>} Promise resolving to the response
+     */
+    getWalletTransactionList(params: GetWalletTransactionListRequest, options?: RequestOptions): Promise<GetWalletTransactionListResponse>;
+    /**
+     * Set item installment.Only for TH、TW.
+     *
+     * @param {SetItemInstallmentStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetItemInstallmentStatusResponse>} Promise resolving to the response
+     */
+    setItemInstallmentStatus(params: SetItemInstallmentStatusRequest, options?: RequestOptions): Promise<SetItemInstallmentStatusResponse>;
+    /**
+     * Sets the staging capability of shop level.
+     *
+     * @param {SetShopInstallmentStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetShopInstallmentStatusResponse>} Promise resolving to the response
+     */
+    setShopInstallmentStatus(params: SetShopInstallmentStatusRequest, options?: RequestOptions): Promise<SetShopInstallmentStatusResponse>;
 }

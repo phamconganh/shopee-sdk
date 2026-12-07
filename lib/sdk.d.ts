@@ -30,7 +30,12 @@ import { FbsManager } from "./managers/fbs.manager.js";
 import { LiveStreamManager } from "./managers/livestream.manager.js";
 import { AmsManager } from "./managers/ams.manager.js";
 import { VideoManager } from "./managers/video.manager.js";
+import { PrincipalManager } from "./managers/principal.manager.js";
 import { Agent } from "node:http";
+import { BusinessInsightsManager } from "./managers/business-insights.manager.js";
+import { BuyboxManager } from "./managers/buybox.manager.js";
+import { InstallationManager } from "./managers/installation.manager.js";
+import { RetryOptions, ShopeeHooks } from "./schemas/fetch.js";
 export interface ShopeeConfig {
     partner_id: number;
     partner_key: string;
@@ -40,10 +45,18 @@ export interface ShopeeConfig {
     sdk?: ShopeeSDK;
     shop_id?: number;
     agent?: Agent;
+    /** Abort requests that take longer than this many milliseconds. Disabled by default. */
+    timeout_ms?: number;
+    /** Automatic retry policy. Disabled by default; see {@link RetryOptions}. */
+    retry?: RetryOptions;
+    /** Observability hooks called for every request attempt. */
+    hooks?: ShopeeHooks;
 }
 export declare class ShopeeSDK {
     private config;
     private tokenStorage;
+    /** In-flight refresh, shared so concurrent callers never reuse a single-use refresh token. */
+    private pendingRefresh;
     readonly ads: AdsManager;
     readonly product: ProductManager;
     readonly order: OrderManager;
@@ -73,6 +86,10 @@ export declare class ShopeeSDK {
     readonly livestream: LiveStreamManager;
     readonly ams: AmsManager;
     readonly video: VideoManager;
+    readonly principal: PrincipalManager;
+    readonly businessInsights: BusinessInsightsManager;
+    readonly buybox: BuyboxManager;
+    readonly installation: InstallationManager;
     constructor(config: ShopeeConfig, tokenStorage?: TokenStorage);
     getConfig(): ShopeeConfig;
     setRegion(region: ShopeeRegion): void;
@@ -83,8 +100,24 @@ export declare class ShopeeSDK {
         auth_type?: "seller" | "supplier" | "user";
         state?: string;
     }): string;
-    authenticateWithCode(code: string, shopId?: number, mainAccountId?: number): Promise<AccessToken | null>;
+    /** Store a token for a shop or selected user; a single returned user is selected automatically. */
+    authenticateWithCode(code: string, shopId?: number, mainAccountId?: number, userId?: number): Promise<AccessToken | null>;
     getAuthToken(): Promise<AccessToken | null>;
-    refreshToken(shop_id?: number, merchant_id?: number): Promise<AccessToken | null>;
+    /**
+     * Refresh the stored token. Concurrent calls with the same arguments share one request;
+     * calls with different arguments run one after another, because Shopee refresh tokens
+     * are single-use and every refresh rotates the stored refresh_token.
+     */
+    refreshToken(shop_id?: number, merchant_id?: number, user_id?: number, principal_id?: number): Promise<AccessToken | null>;
+    private performRefresh;
 }
 export default ShopeeSDK;
+export { ShopeeApiError, ShopeeSdkError, ShopeeNetworkError, ShopeeTimeoutError, ShopeeHttpError, } from "./errors.js";
+export type { RequestOptions, RetryOptions, ShopeeHooks, RequestHookContext, ResponseHookContext, ErrorHookContext, UploadFile, } from "./schemas/fetch.js";
+export { ShopeeRegion, SHOPEE_BASE_URLS, SHOPEE_AUTH_URLS } from "./schemas/region.js";
+export type { AccessToken } from "./schemas/access-token.js";
+export type { TokenStorage } from "./storage/token-storage.interface.js";
+export { InMemoryTokenStorage } from "./storage/in-memory-token-storage.js";
+export { CustomTokenStorage } from "./storage/custom-token-storage.js";
+export { paginate, paginatePages, nextByCursor, nextByOffset, nextByPageNo, } from "./utils/pagination.js";
+export type { NextPage, PaginateOptions } from "./utils/pagination.js";

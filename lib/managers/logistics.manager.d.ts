@@ -1,319 +1,411 @@
+import { BatchShipOrderRequest, BatchShipOrderResponse, BatchUpdateTpfWarehouseTrackingStatusRequest, BatchUpdateTpfWarehouseTrackingStatusResponse, CheckPolygonUpdateStatusRequest, CheckPolygonUpdateStatusResponse, CreateBookingShippingDocumentRequest, CreateBookingShippingDocumentResponse, CreateShippingDocumentRequest, CreateShippingDocumentResponse, CreateShippingDocumentJobRequest, CreateShippingDocumentJobResponse, DeleteAddressRequest, DeleteAddressResponse, DeleteSpecialOperatingHourRequest, DeleteSpecialOperatingHourResponse, DownloadBookingShippingDocumentRequest, DownloadBookingShippingDocumentResponse, DownloadShippingDocumentRequest, DownloadShippingDocumentResponse, DownloadShippingDocumentJobRequest, DownloadShippingDocumentJobResponse, DownloadShippingDocumentJobFilelinkRequest, DownloadShippingDocumentJobFilelinkResponse, DownloadToLabelRequest, DownloadToLabelResponse, DownloadToLabelFilelinkRequest, DownloadToLabelFilelinkResponse, GetAddressListRequest, GetAddressListResponse, GetBookingShippingDocumentDataInfoRequest, GetBookingShippingDocumentDataInfoResponse, GetBookingShippingDocumentParameterRequest, GetBookingShippingDocumentParameterResponse, GetBookingShippingDocumentResultRequest, GetBookingShippingDocumentResultResponse, GetBookingShippingParameterRequest, GetBookingShippingParameterResponse, GetBookingTrackingInfoRequest, GetBookingTrackingInfoResponse, GetBookingTrackingNumberRequest, GetBookingTrackingNumberResponse, GetChannelListRequest, GetChannelListResponse, GetMartPackagingInfoRequest, GetMartPackagingInfoResponse, GetMassShippingParameterRequest, GetMassShippingParameterResponse, GetMassTrackingNumberRequest, GetMassTrackingNumberResponse, GetOperatingHourRestrictionsRequest, GetOperatingHourRestrictionsResponse, GetOperatingHoursRequest, GetOperatingHoursResponse, GetOrderCountLimitOutsideInstantOperatingTimeRequest, GetOrderCountLimitOutsideInstantOperatingTimeResponse, GetPauseStatusRequest, GetPauseStatusResponse, GetShippingDocumentDataInfoRequest, GetShippingDocumentDataInfoResponse, GetShippingDocumentJobStatusRequest, GetShippingDocumentJobStatusResponse, GetShippingDocumentParameterRequest, GetShippingDocumentParameterResponse, GetShippingDocumentResultRequest, GetShippingDocumentResultResponse, GetShippingParameterRequest, GetShippingParameterResponse, GetTrackingInfoRequest, GetTrackingInfoResponse, GetTrackingNumberRequest, GetTrackingNumberResponse, MassShipOrderRequest, MassShipOrderResponse, SetAddressConfigRequest, SetAddressConfigResponse, SetMartPackagingInfoRequest, SetMartPackagingInfoResponse, SetOrderCountLimitOutsideInstantOperatingTimeRequest, SetOrderCountLimitOutsideInstantOperatingTimeResponse, SetPauseStatusRequest, SetPauseStatusResponse, ShipBookingRequest, ShipBookingResponse, ShipOrderRequest, ShipOrderResponse, UpdateAddressRequest, UpdateAddressResponse, UpdateChannelRequest, UpdateChannelResponse, UpdateOperatingHoursRequest, UpdateOperatingHoursResponse, UpdateSelfCollectionOrderLogisticsRequest, UpdateSelfCollectionOrderLogisticsResponse, UpdateShippingOrderRequest, UpdateShippingOrderResponse, UpdateTrackingStatusRequest, UpdateTrackingStatusResponse, UploadServiceablePolygonRequest, UploadServiceablePolygonResponse } from "../schemas/logistics.js";
 import { ShopeeConfig } from "../sdk.js";
 import { BaseManager } from "./base.manager.js";
-import { GetTrackingInfoParams, GetTrackingInfoResponse, GetChannelListResponse, GetPauseStatusResponse, GetShippingParameterParams, GetShippingParameterResponse, GetTrackingNumberParams, GetTrackingNumberResponse, ShipOrderParams, ShipOrderResponse, GetAddressListResponse, BatchShipOrderParams, BatchShipOrderResponse, MassShipOrderParams, MassShipOrderResponse, ShipBookingParams, ShipBookingResponse, GetBookingShippingParameterParams, GetBookingShippingParameterResponse, GetBookingTrackingInfoParams, GetBookingTrackingInfoResponse, GetBookingTrackingNumberParams, GetBookingTrackingNumberResponse, GetMassShippingParameterParams, GetMassShippingParameterResponse, GetMassTrackingNumberParams, GetMassTrackingNumberResponse, SetAddressConfigParams, SetAddressConfigResponse, SetPauseStatusParams, SetPauseStatusResponse, DeleteAddressParams, DeleteAddressResponse, CreateShippingDocumentParams, CreateShippingDocumentResponse, DownloadShippingDocumentParams, DownloadShippingDocumentResponse, GetShippingDocumentParameterParams, GetShippingDocumentParameterResponse, GetShippingDocumentResultParams, GetShippingDocumentResultResponse, GetShippingDocumentDataInfoParams, GetShippingDocumentDataInfoResponse, CreateBookingShippingDocumentParams, CreateBookingShippingDocumentResponse, DownloadBookingShippingDocumentParams, DownloadBookingShippingDocumentResponse, GetBookingShippingDocumentParameterParams, GetBookingShippingDocumentParameterResponse, GetBookingShippingDocumentResultParams, GetBookingShippingDocumentResultResponse, GetBookingShippingDocumentDataInfoParams, GetBookingShippingDocumentDataInfoResponse, CreateShippingDocumentJobParams, CreateShippingDocumentJobResponse, DownloadShippingDocumentJobParams, DownloadShippingDocumentJobResponse, GetShippingDocumentJobStatusParams, GetShippingDocumentJobStatusResponse, DownloadToLabelParams, DownloadToLabelResponse, UpdateChannelParams, UpdateChannelResponse, UpdateShippingOrderParams, UpdateShippingOrderResponse, UpdateTrackingStatusParams, UpdateTrackingStatusResponse, UpdateSelfCollectionOrderLogisticsParams, UpdateSelfCollectionOrderLogisticsResponse, GetOperatingHoursParams, GetOperatingHoursResponse, UpdateOperatingHoursParams, UpdateOperatingHoursResponse, GetOperatingHourRestrictionsParams, GetOperatingHourRestrictionsResponse, DeleteSpecialOperatingHourParams, DeleteSpecialOperatingHourResponse, GetMartPackagingInfoParams, GetMartPackagingInfoResponse, SetMartPackagingInfoParams, SetMartPackagingInfoResponse, BatchUpdateTPFWarehouseTrackingStatusParams, BatchUpdateTPFWarehouseTrackingStatusResponse, CheckPolygonUpdateStatusParams, CheckPolygonUpdateStatusResponse, UpdateAddressParams, UpdateAddressResponse, UploadServiceablePolygonParams, UploadServiceablePolygonResponse } from "../schemas/logistics.js";
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class LogisticsManager extends BaseManager {
     constructor(config: ShopeeConfig);
     /**
-     * Use this API to get all supported logistic channels.
+     * Use this api to batch initiate logistics including arrange pickup, dropoff or shipment for non-integrated logistic channels. Should call v2.logistics.get_shipping_parameter to fetch all required param first. It's recommended to initiate logistics one hour after the orders were placed since there is one-hour window buyer can cancel any order without request to seller.Only channel 90003 - Padrão in Brazil has the permission of this API.
      *
-     * @returns A promise that resolves to the channel list response containing:
-     * - logistics_channel_list: Array of available logistics channels with:
-     *   - logistics_channel_id: Channel identifier
-     *   - logistics_channel_name: Channel name
-     *   - enabled: Whether channel is enabled
-     *   - cod_enabled: Whether COD is supported
-     *   - fee_type: Fee calculation type
-     *   - weight_limit: Weight restrictions
-     *   - item_max_dimension: Size restrictions
-     *   - and more channel details
+     * @param {BatchShipOrderRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BatchShipOrderResponse>} Promise resolving to the response
+     */
+    batchShipOrder(params: BatchShipOrderRequest, options?: RequestOptions): Promise<BatchShipOrderResponse>;
+    /**
+     * For CB orders that fulfilled by 3PF, support 3PF Warehouse Vendors to update the tpf_tracking_status when 3PF warehouse receive the order and complete the outbound of the package.
+     * CB orders that fulfilled by 3PF：
+     * v2.shop.get_shop_info  - shop_fulfillment_flag in {Pure - 3PF Shop,PFF - 3PF Shop,LFF Hybrid Shop}
+     * And
+     * v2.order.get_order_detail -  fulfillment_flag = fulfilled_by_local_seller
      *
-     * @throws {Error} When the API request fails or returns an error:
-     * - error_auth: Invalid access_token
-     * - error_permission: No permission
-     * - error_server: System error
+     * @param {BatchUpdateTpfWarehouseTrackingStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BatchUpdateTpfWarehouseTrackingStatusResponse>} Promise resolving to the response
      */
-    getChannelList(): Promise<GetChannelListResponse>;
-    /**
-     * Use this API to get the pause status of logistics channels under the shop.
-     */
-    getPauseStatus(): Promise<GetPauseStatusResponse>;
-    /**
-     * Use this API to set the pause status of logistics channels under the shop.
-     */
-    setPauseStatus(params: SetPauseStatusParams): Promise<SetPauseStatusResponse>;
-    /**
-     * Use this API to get the parameters required for initializing logistics for an order.
-     * This is also known as getParameterForInit in the documentation.
-     *
-     * @param params - Parameters for getting shipping information
-     * @param params.order_sn - Shopee's unique identifier for an order
-     * @param params.package_number - Shopee's unique identifier for the package under an order (optional)
-     *
-     * @returns A promise that resolves to the shipping parameter response containing:
-     * - info_needed: Required parameters based on the specific order
-     * - dropoff: Logistics information for dropoff mode (if applicable)
-     * - pickup: Logistics information for pickup mode (if applicable)
-     *
-     * @throws {Error} When the API request fails or returns an error:
-     * - error_auth: Invalid access_token
-     * - error_param: Wrong parameters
-     * - error_permission: No permission
-     * - error_server: System error
-     */
-    getShippingParameter(params: GetShippingParameterParams): Promise<GetShippingParameterResponse>;
-    /**
-     * Use this API to get the tracking number of a shipped order.
-     *
-     * @param params - Parameters for getting tracking number
-     * @param params.order_sn - Shopee's unique identifier for an order
-     * @param params.package_number - Shopee's unique identifier for the package under an order (optional)
-     * @param params.response_optional_fields - Optional fields to include in response (optional)
-     *
-     * @returns A promise that resolves to the tracking number response containing:
-     * - tracking_number: The tracking number of the order
-     * - plp_number: Package identifier for BR correios (optional)
-     * - first_mile_tracking_number: First mile tracking (Cross Border only)
-     * - last_mile_tracking_number: Last mile tracking (Cross Border BR only)
-     * - hint: Hint information for special scenarios
-     * - pickup_code: Quick identification code (ID local orders only)
-     *
-     * @throws {Error} When the API request fails or returns an error:
-     * - error_auth: Invalid access_token
-     * - error_param: Wrong parameters
-     * - error_permission: No permission
-     * - error_server: System error
-     */
-    getTrackingNumber(params: GetTrackingNumberParams): Promise<GetTrackingNumberResponse>;
-    /**
-     * Use this API to initiate logistics including arranging pickup, dropoff or shipment for non-integrated channels.
-     * This is also known as "Init" in the Shopee API documentation.
-     *
-     * @param params - Parameters for shipping an order
-     * @param params.order_sn - Shopee's unique identifier for an order
-     * @param params.package_number - Shopee's unique identifier for the package under an order (optional)
-     * @param params.pickup - Pickup information (required if get_shipping_parameter returns "pickup")
-     * @param params.dropoff - Dropoff information (required if get_shipping_parameter returns "dropoff")
-     * @param params.non_integrated - Non-integrated channel information (optional)
-     *
-     * @returns A promise that resolves to the ship order response
-     *
-     * @throws {Error} When the API request fails or returns an error:
-     * - error_auth: Invalid access_token
-     * - error_param: Wrong parameters
-     * - error_permission: No permission
-     * - error_server: System error
-     *
-     * @example
-     * ```typescript
-     * // For pickup mode
-     * await sdk.logistics.shipOrder({
-     *   order_sn: 'ORDER123',
-     *   pickup: {
-     *     address_id: 234,
-     *     pickup_time_id: 'slot_123',
-     *   },
-     * });
-     *
-     * // For dropoff mode
-     * await sdk.logistics.shipOrder({
-     *   order_sn: 'ORDER456',
-     *   dropoff: {
-     *     branch_id: 101,
-     *   },
-     * });
-     * ```
-     */
-    shipOrder(params: ShipOrderParams): Promise<ShipOrderResponse>;
-    /**
-     * Use this API to get the address list of the shop.
-     *
-     * @returns A promise that resolves to the address list response containing:
-     * - show_pickup_address: Whether to show pickup address
-     * - address_list: Array of shop addresses with full details
-     *
-     * @throws {Error} When the API request fails or returns an error:
-     * - error_auth: Invalid access_token
-     * - error_permission: No permission
-     * - error_server: System error
-     *
-     * @example
-     * ```typescript
-     * const response = await sdk.logistics.getAddressList();
-     * response.address_list.forEach((addr) => {
-     *   console.log('Address ID:', addr.address_id);
-     *   console.log('Address:', addr.full_address);
-     *   console.log('Flags:', addr.address_flag);
-     * });
-     * ```
-     */
-    getAddressList(): Promise<GetAddressListResponse>;
-    /**
-     * Use this API to get the logistics tracking information of an order.
-     *
-     * @param params - Parameters for getting tracking information
-     * @param params.order_sn - Shopee's unique identifier for an order
-     * @param params.package_number - Shopee's unique identifier for the package under an order
-     *
-     * @returns A promise that resolves to the tracking info response containing:
-     * - order_sn: Order identifier
-     * - package_number: Package identifier
-     * - logistics_status: Current logistics status
-     * - tracking_info: Array of tracking events with:
-     *   - update_time: Time of status update
-     *   - description: Description of the tracking event
-     *   - logistics_status: Status code for the event
-     *
-     * @throws {Error} When the API request fails or returns an error:
-     * - logistics.error_param: Order allocation in progress
-     * - error_not_found: Wrong parameters
-     * - error_permission: No permission
-     * - error_server: System error
-     * - logistics.invalid_error: Order does not exist
-     * - logistics.error_status_limit: Invalid order status
-     * - logistics.package_not_exist: Package does not exist
-     * - logistics.package_number_not_exist: Package number required for split order
-     */
-    getTrackingInfo(params: GetTrackingInfoParams): Promise<GetTrackingInfoResponse>;
-    /**
-     * Use this API to batch initiate logistics for multiple orders.
-     */
-    batchShipOrder(params: BatchShipOrderParams): Promise<BatchShipOrderResponse>;
-    /**
-     * Use this API to mass ship orders.
-     */
-    massShipOrder(params: MassShipOrderParams): Promise<MassShipOrderResponse>;
-    /**
-     * Use this API to initiate logistics for a booking.
-     */
-    shipBooking(params: ShipBookingParams): Promise<ShipBookingResponse>;
-    /**
-     * Use this API to get shipping parameters for a booking.
-     */
-    getBookingShippingParameter(params: GetBookingShippingParameterParams): Promise<GetBookingShippingParameterResponse>;
-    /**
-     * Use this API to get tracking info for a booking.
-     */
-    getBookingTrackingInfo(params: GetBookingTrackingInfoParams): Promise<GetBookingTrackingInfoResponse>;
-    /**
-     * Use this API to get tracking number for a booking.
-     */
-    getBookingTrackingNumber(params: GetBookingTrackingNumberParams): Promise<GetBookingTrackingNumberResponse>;
-    /**
-     * Use this API to get mass shipping parameters.
-     */
-    getMassShippingParameter(params: GetMassShippingParameterParams): Promise<GetMassShippingParameterResponse>;
-    /**
-     * Use this API to get mass tracking numbers.
-     */
-    getMassTrackingNumber(params: GetMassTrackingNumberParams): Promise<GetMassTrackingNumberResponse>;
-    /**
-     * Use this API to set address configuration.
-     */
-    setAddressConfig(params: SetAddressConfigParams): Promise<SetAddressConfigResponse>;
-    /**
-     * Use this API to delete an address.
-     */
-    deleteAddress(params: DeleteAddressParams): Promise<DeleteAddressResponse>;
-    /**
-     * Use this API to create shipping document.
-     */
-    createShippingDocument(params: CreateShippingDocumentParams): Promise<CreateShippingDocumentResponse>;
-    /**
-     * Use this API to download shipping document.
-     */
-    downloadShippingDocument(params: DownloadShippingDocumentParams): Promise<DownloadShippingDocumentResponse>;
-    /**
-     * Use this API to get shipping document parameters.
-     */
-    getShippingDocumentParameter(params: GetShippingDocumentParameterParams): Promise<GetShippingDocumentParameterResponse>;
-    /**
-     * Use this API to get shipping document result.
-     */
-    getShippingDocumentResult(params: GetShippingDocumentResultParams): Promise<GetShippingDocumentResultResponse>;
-    /**
-     * Use this API to get shipping document data info.
-     */
-    getShippingDocumentDataInfo(params: GetShippingDocumentDataInfoParams): Promise<GetShippingDocumentDataInfoResponse>;
-    /**
-     * Use this API to create booking shipping document.
-     */
-    createBookingShippingDocument(params: CreateBookingShippingDocumentParams): Promise<CreateBookingShippingDocumentResponse>;
-    /**
-     * Use this API to download booking shipping document.
-     */
-    downloadBookingShippingDocument(params: DownloadBookingShippingDocumentParams): Promise<DownloadBookingShippingDocumentResponse>;
-    /**
-     * Use this API to get booking shipping document parameters.
-     */
-    getBookingShippingDocumentParameter(params: GetBookingShippingDocumentParameterParams): Promise<GetBookingShippingDocumentParameterResponse>;
-    /**
-     * Use this API to get booking shipping document result.
-     */
-    getBookingShippingDocumentResult(params: GetBookingShippingDocumentResultParams): Promise<GetBookingShippingDocumentResultResponse>;
-    /**
-     * Use this API to get booking shipping document data info.
-     */
-    getBookingShippingDocumentDataInfo(params: GetBookingShippingDocumentDataInfoParams): Promise<GetBookingShippingDocumentDataInfoResponse>;
-    /**
-     * Use this API to create shipping document job.
-     */
-    createShippingDocumentJob(params: CreateShippingDocumentJobParams): Promise<CreateShippingDocumentJobResponse>;
-    /**
-     * Use this API to download shipping document job.
-     */
-    downloadShippingDocumentJob(params: DownloadShippingDocumentJobParams): Promise<DownloadShippingDocumentJobResponse>;
-    /**
-     * Use this API to get shipping document job status.
-     */
-    getShippingDocumentJobStatus(params: GetShippingDocumentJobStatusParams): Promise<GetShippingDocumentJobStatusResponse>;
-    /**
-     * Use this API to download shipping label.
-     */
-    downloadToLabel(params: DownloadToLabelParams): Promise<DownloadToLabelResponse>;
-    /**
-     * Use this API to update logistics channel configuration.
-     */
-    updateChannel(params: UpdateChannelParams): Promise<UpdateChannelResponse>;
-    /**
-     * Use this API to update shipping order.
-     */
-    updateShippingOrder(params: UpdateShippingOrderParams): Promise<UpdateShippingOrderResponse>;
-    /**
-     * Use this API to update tracking status.
-     */
-    updateTrackingStatus(params: UpdateTrackingStatusParams): Promise<UpdateTrackingStatusResponse>;
-    /**
-     * Use this API to update self collection order logistics.
-     */
-    updateSelfCollectionOrderLogistics(params: UpdateSelfCollectionOrderLogisticsParams): Promise<UpdateSelfCollectionOrderLogisticsResponse>;
-    /**
-     * Use this API to get operating hours.
-     */
-    getOperatingHours(params: GetOperatingHoursParams): Promise<GetOperatingHoursResponse>;
-    /**
-     * Use this API to update operating hours.
-     */
-    updateOperatingHours(params: UpdateOperatingHoursParams): Promise<UpdateOperatingHoursResponse>;
-    /**
-     * Use this API to get operating hour restrictions.
-     */
-    getOperatingHourRestrictions(params: GetOperatingHourRestrictionsParams): Promise<GetOperatingHourRestrictionsResponse>;
-    /**
-     * Use this API to delete special operating hour.
-     */
-    deleteSpecialOperatingHour(params: DeleteSpecialOperatingHourParams): Promise<DeleteSpecialOperatingHourResponse>;
-    /**
-     * Use this API to get mart packaging info.
-     */
-    getMartPackagingInfo(params: GetMartPackagingInfoParams): Promise<GetMartPackagingInfoResponse>;
-    /**
-     * Use this API to set mart packaging info.
-     */
-    setMartPackagingInfo(params: SetMartPackagingInfoParams): Promise<SetMartPackagingInfoResponse>;
-    /**
-     * Use this API to batch update TPF warehouse tracking status.
-     */
-    batchUpdateTPFWarehouseTrackingStatus(params: BatchUpdateTPFWarehouseTrackingStatusParams): Promise<BatchUpdateTPFWarehouseTrackingStatusResponse>;
+    batchUpdateTpfWarehouseTrackingStatus(params: BatchUpdateTpfWarehouseTrackingStatusRequest, options?: RequestOptions): Promise<BatchUpdateTpfWarehouseTrackingStatusResponse>;
     /**
      * Only available for Brazil sellers. Use this API to check the status of polygon file uploaded for BR Entrega Turbo channel (Channel ID: 90026) by querying the task_id returned via the v2.logistics.upload_serviceable_polygon.
+     *
+     * @param {CheckPolygonUpdateStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CheckPolygonUpdateStatusResponse>} Promise resolving to the response
      */
-    checkPolygonUpdateStatus(params: CheckPolygonUpdateStatusParams): Promise<CheckPolygonUpdateStatusResponse>;
+    checkPolygonUpdateStatus(params: CheckPolygonUpdateStatusRequest, options?: RequestOptions): Promise<CheckPolygonUpdateStatusResponse>;
+    /**
+     * Use this api to create shipping document task for each booking and this API is only available after retrieving the tracking number.
+     *
+     * @param {CreateBookingShippingDocumentRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CreateBookingShippingDocumentResponse>} Promise resolving to the response
+     */
+    createBookingShippingDocument(params: CreateBookingShippingDocumentRequest, options?: RequestOptions): Promise<CreateBookingShippingDocumentResponse>;
+    /**
+     * Use this api to create shipping document task for each order or package and this API is only available after retrieving the tracking number.
+     *
+     * @param {CreateShippingDocumentRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CreateShippingDocumentResponse>} Promise resolving to the response
+     */
+    createShippingDocument(params: CreateShippingDocumentRequest, options?: RequestOptions): Promise<CreateShippingDocumentResponse>;
+    /**
+     * This API creates a shipping document job for selected documents. The system receives requests and returns a job ID along with success and failure details.
+     *
+     * @param {CreateShippingDocumentJobRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CreateShippingDocumentJobResponse>} Promise resolving to the response
+     */
+    createShippingDocumentJob(params: CreateShippingDocumentJobRequest, options?: RequestOptions): Promise<CreateShippingDocumentJobResponse>;
+    /**
+     * Use this api to delete address.
+     *
+     * @param {DeleteAddressRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DeleteAddressResponse>} Promise resolving to the response
+     */
+    deleteAddress(params: DeleteAddressRequest, options?: RequestOptions): Promise<DeleteAddressResponse>;
+    /**
+     * This API is used to delete a specific special operating hour for a seller. This API allows sellers to manage their operating hours by removing any special operating hours that are no longer needed. To use this API, the name of the special operating hour to be deleted should be obtained from the v2.logistics.get_operating_hours API.
+     *
+     * @param {DeleteSpecialOperatingHourRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DeleteSpecialOperatingHourResponse>} Promise resolving to the response
+     */
+    deleteSpecialOperatingHour(params: DeleteSpecialOperatingHourRequest, options?: RequestOptions): Promise<DeleteSpecialOperatingHourResponse>;
+    /**
+     * Use this api to download shipping_document. You have to call v2.logistics.create_booking_shipping_document to create a new shipping document task first and call v2.logistics.get_booking_shipping_document_result to get the task status second. If the task is READY, you can download this shipping document.
+     *
+     * @param {DownloadBookingShippingDocumentRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DownloadBookingShippingDocumentResponse>} Promise resolving to the response
+     */
+    downloadBookingShippingDocument(params: DownloadBookingShippingDocumentRequest, options?: RequestOptions): Promise<DownloadBookingShippingDocumentResponse>;
+    /**
+     * Use this api to download shipping_document. You have to call v2.logistics.create_shipping_document to create a new shipping document task first and call v2.logistics.get_shipping_document_resut to get the task status second. If the task is READY, you can download this shipping document.
+     *
+     * @param {DownloadShippingDocumentRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DownloadShippingDocumentResponse>} Promise resolving to the response
+     */
+    downloadShippingDocument(params: DownloadShippingDocumentRequest, options?: RequestOptions): Promise<DownloadShippingDocumentResponse>;
+    /**
+     * This API allows users to download the shipping document associated with a specific job ID. It checks the job status before proceeding with the download.
+     *
+     * @param {DownloadShippingDocumentJobRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DownloadShippingDocumentJobResponse>} Promise resolving to the response
+     */
+    downloadShippingDocumentJob(params: DownloadShippingDocumentJobRequest, options?: RequestOptions): Promise<DownloadShippingDocumentJobResponse>;
+    /**
+     * This API allows users to download the shipping document associated with a specific job ID. It checks the job status before proceeding with the download. The response will contain a link that can be used to download the shipping document.
+     *
+     * @param {DownloadShippingDocumentJobFilelinkRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DownloadShippingDocumentJobFilelinkResponse>} Promise resolving to the response
+     */
+    downloadShippingDocumentJobFilelink(params: DownloadShippingDocumentJobFilelinkRequest, options?: RequestOptions): Promise<DownloadShippingDocumentJobFilelinkResponse>;
+    /**
+     * Use the API to download the TO label that should be attached to the carton before drop-off at the warehouse (Only for TW channel_id:30029).
+     *
+     * @param {DownloadToLabelRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DownloadToLabelResponse>} Promise resolving to the response
+     */
+    downloadToLabel(params: DownloadToLabelRequest, options?: RequestOptions): Promise<DownloadToLabelResponse>;
+    /**
+     * Use the API to download the TO label that should be attached to the carton before drop-off at the warehouse (Only for TW channel_id:30029). This API will return file link instead of blob.
+     *
+     * @param {DownloadToLabelFilelinkRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DownloadToLabelFilelinkResponse>} Promise resolving to the response
+     */
+    downloadToLabelFilelink(params: DownloadToLabelFilelinkRequest, options?: RequestOptions): Promise<DownloadToLabelFilelinkResponse>;
+    /**
+     * For integrated logistics channel, use this call to get pickup address for pickup mode order.
+     *
+     * @param {GetAddressListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetAddressListResponse>} Promise resolving to the response
+     */
+    getAddressList(params?: GetAddressListRequest, options?: RequestOptions): Promise<GetAddressListResponse>;
+    /**
+     * Use this api to fetch the logistics information of a booking these info can be used for airwaybill printing. Dedicated for crossborder SLS order airwaybill. May not be applicable for local channel airwaybill. Besides, this api supports returning personal info as images.
+     *
+     * @param {GetBookingShippingDocumentDataInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBookingShippingDocumentDataInfoResponse>} Promise resolving to the response
+     */
+    getBookingShippingDocumentDataInfo(params: GetBookingShippingDocumentDataInfoRequest, options?: RequestOptions): Promise<GetBookingShippingDocumentDataInfoResponse>;
+    /**
+     * Use this api to get the selectable shipping_document_type and suggested shipping_document_type.
+     *
+     * @param {GetBookingShippingDocumentParameterRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBookingShippingDocumentParameterResponse>} Promise resolving to the response
+     */
+    getBookingShippingDocumentParameter(params: GetBookingShippingDocumentParameterRequest, options?: RequestOptions): Promise<GetBookingShippingDocumentParameterResponse>;
+    /**
+     * Use this api to retrieve the status of the shipping document task. Document will be available for download only after the status change to 'READY'.
+     *
+     * @param {GetBookingShippingDocumentResultRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBookingShippingDocumentResultResponse>} Promise resolving to the response
+     */
+    getBookingShippingDocumentResult(params: GetBookingShippingDocumentResultRequest, options?: RequestOptions): Promise<GetBookingShippingDocumentResultResponse>;
+    /**
+     * Use this api to get the parameter "info_needed" from the response to check if the booking has pickup or dropoff. This api will also return the addresses and pickup time id options for the pickup method. For dropoff, it can return branch id, sender real name etc, depending on the 3PL requirements.
+     *
+     * @param {GetBookingShippingParameterRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBookingShippingParameterResponse>} Promise resolving to the response
+     */
+    getBookingShippingParameter(params: GetBookingShippingParameterRequest, options?: RequestOptions): Promise<GetBookingShippingParameterResponse>;
+    /**
+     * Use this api to get the logistics tracking information of a booking.
+     *
+     * @param {GetBookingTrackingInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBookingTrackingInfoResponse>} Promise resolving to the response
+     */
+    getBookingTrackingInfo(params: GetBookingTrackingInfoRequest, options?: RequestOptions): Promise<GetBookingTrackingInfoResponse>;
+    /**
+     * After arranging shipment (v2.logistics.ship_booking) for the integrated channel, use this api to get the tracking_number, which is a required parameter for creating shipping labels. The api response can return tracking_number empty, since this info is dependent from the 3PL, due to this it is allowed to keep calling the api within 5 minutes interval, until the tracking_number is returned.
+     *
+     * @param {GetBookingTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBookingTrackingNumberResponse>} Promise resolving to the response
+     */
+    getBookingTrackingNumber(params: GetBookingTrackingNumberRequest, options?: RequestOptions): Promise<GetBookingTrackingNumberResponse>;
+    /**
+     * Use this api to get all supported logistic channels.
+     *
+     * @param {GetChannelListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetChannelListResponse>} Promise resolving to the response
+     */
+    getChannelList(params?: GetChannelListRequest, options?: RequestOptions): Promise<GetChannelListResponse>;
+    /**
+     * [Only for ID mart seller] The API allows sellers to retrieve their current packaging fee settings.
+     *
+     * @param {GetMartPackagingInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetMartPackagingInfoResponse>} Promise resolving to the response
+     */
+    getMartPackagingInfo(params?: GetMartPackagingInfoRequest, options?: RequestOptions): Promise<GetMartPackagingInfoResponse>;
+    /**
+     * Use this api to check if package support pickup, dropoff, non-integrated. For pickup, return address and pickup time id options. For dropoff, return branch id, sender real name, etc. Can batch request for packages under same product_location_id and logistics_channel_id. [Please call it when packages meet: 1) fulfillment status is LOGISTICS_READY; or 2) fulfillment status is LOGISTICS_PICKUP_RETRY; or 3) fulfillment status is LOGISTICS_REQUEST_CREATED and meet Instant Order Reschedule conditions]
+     *
+     * @param {GetMassShippingParameterRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetMassShippingParameterResponse>} Promise resolving to the response
+     */
+    getMassShippingParameter(params: GetMassShippingParameterRequest, options?: RequestOptions): Promise<GetMassShippingParameterResponse>;
+    /**
+     * After arranging shipment (v2.logistics.mass_ship_order) for the integrated channel, use this api to get the tracking_number, which is a required parameter for creating shipping labels. The api response can return tracking_number empty, since this info is dependent from the 3PL, due to this it is allowed to keep calling the api within 5 minutes interval, until the tracking_number is returned.
+     *
+     * @param {GetMassTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetMassTrackingNumberResponse>} Promise resolving to the response
+     */
+    getMassTrackingNumber(params: GetMassTrackingNumberRequest, options?: RequestOptions): Promise<GetMassTrackingNumberResponse>;
+    /**
+     * This API is designed to retrieve all restrictions related to inputting operating hours for the v2.logistics.update_operating_hours function. This API ensures that user are aware of any limitations or conditions that may affect their operating hours.
+     *
+     * @param {GetOperatingHourRestrictionsRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOperatingHourRestrictionsResponse>} Promise resolving to the response
+     */
+    getOperatingHourRestrictions(params?: GetOperatingHourRestrictionsRequest, options?: RequestOptions): Promise<GetOperatingHourRestrictionsResponse>;
+    /**
+     * This API is utilized to retrieve the existing operating hours of sellers including Pickup Operating Hours, Special Hours, Instant Operating Hours, and Shop Collection Operating Hours.
+     *
+     * @param {GetOperatingHoursRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOperatingHoursResponse>} Promise resolving to the response
+     */
+    getOperatingHours(params?: GetOperatingHoursRequest, options?: RequestOptions): Promise<GetOperatingHoursResponse>;
+    /**
+     * Use this API to retrieve the current order count limit configuration for orders outside the Instant operating time window if the daily order count limit has been enabled.
+     *
+     * @param {GetOrderCountLimitOutsideInstantOperatingTimeRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOrderCountLimitOutsideInstantOperatingTimeResponse>} Promise resolving to the response
+     */
+    getOrderCountLimitOutsideInstantOperatingTime(params?: GetOrderCountLimitOutsideInstantOperatingTimeRequest, options?: RequestOptions): Promise<GetOrderCountLimitOutsideInstantOperatingTimeResponse>;
+    /**
+     * This API returns the pause status of logistics channels under the shop. Pausing allows the shop to temporarily prevent buyers from placing orders through specific logistics channels. The response includes whether a pause is currently active, the pause end time (if active), and the remaining daily pause quota in seconds (if inactive). Sellers need to refer to the support_pause field in v2.logistics.get_channel_list response to determine which channels are actually paused.
+     *
+     * @param {GetPauseStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPauseStatusResponse>} Promise resolving to the response
+     */
+    getPauseStatus(params?: GetPauseStatusRequest, options?: RequestOptions): Promise<GetPauseStatusResponse>;
+    /**
+     * Use this api to fetch the logistics information of an order, these info can be used for self-design AWB printing. Besides, this api supports returning personal info as images.
+     *
+     * @param {GetShippingDocumentDataInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShippingDocumentDataInfoResponse>} Promise resolving to the response
+     */
+    getShippingDocumentDataInfo(params: GetShippingDocumentDataInfoRequest, options?: RequestOptions): Promise<GetShippingDocumentDataInfoResponse>;
+    /**
+     * This API retrieves the status of a shipping document job using the job ID provided.
+     *
+     * @param {GetShippingDocumentJobStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShippingDocumentJobStatusResponse>} Promise resolving to the response
+     */
+    getShippingDocumentJobStatus(params: GetShippingDocumentJobStatusRequest, options?: RequestOptions): Promise<GetShippingDocumentJobStatusResponse>;
+    /**
+     * Use this api to get the selectable shipping_document_type and suggested shipping_document_type.
+     *
+     * @param {GetShippingDocumentParameterRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShippingDocumentParameterResponse>} Promise resolving to the response
+     */
+    getShippingDocumentParameter(params: GetShippingDocumentParameterRequest, options?: RequestOptions): Promise<GetShippingDocumentParameterResponse>;
+    /**
+     * Use this api to retrieve the status of the shipping document task. Document will be available for download only after the status change to 'READY'.
+     *
+     * @param {GetShippingDocumentResultRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShippingDocumentResultResponse>} Promise resolving to the response
+     */
+    getShippingDocumentResult(params: GetShippingDocumentResultRequest, options?: RequestOptions): Promise<GetShippingDocumentResultResponse>;
+    /**
+     * Use this api to check if the package support pickup, dropoff, or non-integrated method. For pickup, will return addresses and pickup time id options. For dropoff, will return branch id, sender real name etc, depending on 3PL requirements. [Please call this API when packages meet: 1) fulfillment status is LOGISTICS_READY; or 2) fulfillment status is LOGISTICS_PICKUP_RETRY; or 3) fulfillment status is LOGISTICS_REQUEST_CREATED and meet Instant Order Reschedule Pickup conditions]
+     *
+     * @param {GetShippingParameterRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShippingParameterResponse>} Promise resolving to the response
+     */
+    getShippingParameter(params: GetShippingParameterRequest, options?: RequestOptions): Promise<GetShippingParameterResponse>;
+    /**
+     * Use this api to get the logistics tracking information of an order.
+     *
+     * @param {GetTrackingInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTrackingInfoResponse>} Promise resolving to the response
+     */
+    getTrackingInfo(params: GetTrackingInfoRequest, options?: RequestOptions): Promise<GetTrackingInfoResponse>;
+    /**
+     * After arranging shipment (v2.logistics.ship_order) for the integrated channel, use this api to get the tracking_number, which is a required parameter for creating shipping labels. The api response can return tracking_number empty, since this info is dependent from the 3PL, due to this it is allowed to keep calling the api within 5 minutes interval, until the tracking_number is returned.
+     *
+     * @param {GetTrackingNumberRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTrackingNumberResponse>} Promise resolving to the response
+     */
+    getTrackingNumber(params: GetTrackingNumberRequest, options?: RequestOptions): Promise<GetTrackingNumberResponse>;
+    /**
+     * Use this api to initiate logistics including arrange pickup, dropoff or shipment for non-integrated logistic channels. Should call v2.logistics.get_mass_shipping_parameter to fetch all required params first. It's recommended to initiate logistics one hour after the orders were placed since there is one-hour window buyer can cancel any order without request to seller. The API can only batch arrange shipment for multiple packages under the same product_location_id and same logistics_channel_id.
+     *
+     * @param {MassShipOrderRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<MassShipOrderResponse>} Promise resolving to the response
+     */
+    massShipOrder(params: MassShipOrderRequest, options?: RequestOptions): Promise<MassShipOrderResponse>;
+    /**
+     * Use this API to set address config of your shop.
+     *
+     * @param {SetAddressConfigRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetAddressConfigResponse>} Promise resolving to the response
+     */
+    setAddressConfig(params?: SetAddressConfigRequest, options?: RequestOptions): Promise<SetAddressConfigResponse>;
+    /**
+     * [Only for ID mart seller] This API allows sellers to set up their packaging fee info. Through this API, sellers can enable or disable packaging fees, and if enabled, specify the dimensions of the packaging and the associated fee. This ensures that sellers can configure their shipping costs accurately based on their packaging requirements.
+     *
+     * @param {SetMartPackagingInfoRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetMartPackagingInfoResponse>} Promise resolving to the response
+     */
+    setMartPackagingInfo(params: SetMartPackagingInfoRequest, options?: RequestOptions): Promise<SetMartPackagingInfoResponse>;
+    /**
+     * Use this API to configure how orders outside the Instant operating time window are accepted. This allows the shop to either accept all such orders without restriction, or limit them by setting a maximum daily order count. Note: The setting may take a few moments to take effect. Please check for any additional orders that may still be accepted under the previous configuration during this window.
+     *
+     * @param {SetOrderCountLimitOutsideInstantOperatingTimeRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetOrderCountLimitOutsideInstantOperatingTimeResponse>} Promise resolving to the response
+     */
+    setOrderCountLimitOutsideInstantOperatingTime(params: SetOrderCountLimitOutsideInstantOperatingTimeRequest, options?: RequestOptions): Promise<SetOrderCountLimitOutsideInstantOperatingTimeResponse>;
+    /**
+     * Use this API to set the pause status of logistics channels under the shop. Pausing allows the shop to temporarily prevent buyers from placing orders through specific logistics channels. The response includes whether a pause is currently active, the pause end time (if active), and the remaining daily pause quota in seconds (if inactive). Note: The pause may take a few moments to take effect. Please check for any additional orders that may still be placed during this window.
+     *
+     * @param {SetPauseStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetPauseStatusResponse>} Promise resolving to the response
+     */
+    setPauseStatus(params: SetPauseStatusRequest, options?: RequestOptions): Promise<SetPauseStatusResponse>;
+    /**
+     * Use this api to initiate logistics including arrange pickup, dropoff. Should call v2.logistics.get_booking_shipping_parameter to fetch all required param first.
+     *
+     * @param {ShipBookingRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<ShipBookingResponse>} Promise resolving to the response
+     */
+    shipBooking(params: ShipBookingRequest, options?: RequestOptions): Promise<ShipBookingResponse>;
+    /**
+     * Use this api to initiate logistics including arrange pickup, dropoff or shipment for non-integrated logistic channels. Should call v2.logistics.get_shipping_parameter to fetch all required param first. It's recommended to initiate logistics one hour after the orders were placed.
+     *
+     * @param {ShipOrderRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<ShipOrderResponse>} Promise resolving to the response
+     */
+    shipOrder(params: ShipOrderRequest, options?: RequestOptions): Promise<ShipOrderResponse>;
     /**
      * Use this API to update the address of a shop.
+     *
+     * @param {UpdateAddressRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateAddressResponse>} Promise resolving to the response
      */
-    updateAddress(params: UpdateAddressParams): Promise<UpdateAddressResponse>;
+    updateAddress(params: UpdateAddressRequest, options?: RequestOptions): Promise<UpdateAddressResponse>;
     /**
-     * Only available for Brazil sellers. Use this API to upload KML file for shop level serviceability setting for BR Entrega Turbo channel (Channel ID: 90026). Please note that multiple Outlet Shops under the same Mart Shop cannot have overlapping service areas.
+     * Use this api to update shop level logistics channel's configuration.
+     *
+     * @param {UpdateChannelRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateChannelResponse>} Promise resolving to the response
      */
-    uploadServiceablePolygon(params: UploadServiceablePolygonParams): Promise<UploadServiceablePolygonResponse>;
+    updateChannel(params: UpdateChannelRequest, options?: RequestOptions): Promise<UpdateChannelResponse>;
+    /**
+     * This API is designed to allow sellers to update their operating hours. It is essential that the values provided in this API align with the restrictions retrieved from the v2.logistics.get_operating_hour_restrictions API to ensure compliance with platform requirements. This API uses overwriting updates, when updating pickup operating hours, still need to include all parts even those not needing changes.
+     *
+     * @param {UpdateOperatingHoursRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateOperatingHoursResponse>} Promise resolving to the response
+     */
+    updateOperatingHours(params?: UpdateOperatingHoursRequest, options?: RequestOptions): Promise<UpdateOperatingHoursResponse>;
+    /**
+     * Use this api to update the order status for buyer to collect the orders directly from your pharmacy. This includes indicating that order is ready for collection, and that the order has been picked up by the buyer. You should call v2.logistics.get_order_detail or v2.logistics.get_package_detail first to get the package_number of such orders.
+     *
+     * @param {UpdateSelfCollectionOrderLogisticsRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateSelfCollectionOrderLogisticsResponse>} Promise resolving to the response
+     */
+    updateSelfCollectionOrderLogistics(params: UpdateSelfCollectionOrderLogisticsRequest, options?: RequestOptions): Promise<UpdateSelfCollectionOrderLogisticsResponse>;
+    /**
+     * For pickup method only, use this api to update pickup address and pickup time for packages meet: 1) package's fulfillment status is LOGISTICS_PICKUP_RETRY; or 2) package's fulfillment status is 'LOGISTICS_REQUEST_CREATED' and meets the Instant Order Reschedule Pickup conditions.
+     *
+     * @param {UpdateShippingOrderRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateShippingOrderResponse>} Promise resolving to the response
+     */
+    updateShippingOrder(params: UpdateShippingOrderRequest, options?: RequestOptions): Promise<UpdateShippingOrderResponse>;
+    /**
+     * Only available for Brazil sellers. This API is only available for orders/parcels which are fulfilled by BR Seller Logistics channel (logistics_channel_id: 90021), Samsung (logistics_channel_id: 90025) and BR Instant Delivery channel (logistics_channel_id: 90026). The logistics_status will become LOGISTICS_REQUEST_CREATED after arrange shipment, and can call this API to update to: LOGISTICS_PICKUP_DONE, LOGISTICS_DELIVERY_DONE, LOGISTICS_DELIVERY_FAILED.
+     *
+     * @param {UpdateTrackingStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateTrackingStatusResponse>} Promise resolving to the response
+     */
+    updateTrackingStatus(params: UpdateTrackingStatusRequest, options?: RequestOptions): Promise<UpdateTrackingStatusResponse>;
+    /**
+     * Only available for Brazil sellers. Use this API to upload KML file for shop level serviceability setting for BR Entrega Turbo channel (Channel ID: 90026). Please note that multiple Outlet Shops under the same Mart Shop can have overlapping service areas.
+     *
+     * @param {UploadServiceablePolygonRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UploadServiceablePolygonResponse>} Promise resolving to the response
+     */
+    uploadServiceablePolygon(params: UploadServiceablePolygonRequest, options?: RequestOptions): Promise<UploadServiceablePolygonResponse>;
 }

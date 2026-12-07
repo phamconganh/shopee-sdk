@@ -1,106 +1,87 @@
+import { AddBundleDealRequest, AddBundleDealResponse, AddBundleDealItemRequest, AddBundleDealItemResponse, DeleteBundleDealRequest, DeleteBundleDealResponse, DeleteBundleDealItemRequest, DeleteBundleDealItemResponse, EndBundleDealRequest, EndBundleDealResponse, GetBundleDealRequest, GetBundleDealResponse, GetBundleDealItemRequest, GetBundleDealItemResponse, GetBundleDealListRequest, GetBundleDealListResponse, UpdateBundleDealRequest, UpdateBundleDealResponse, UpdateBundleDealItemRequest, UpdateBundleDealItemResponse } from "../schemas/bundle-deal.js";
 import { ShopeeConfig } from "../sdk.js";
 import { BaseManager } from "./base.manager.js";
-import { AddBundleDealParams, AddBundleDealResponse, AddBundleDealItemParams, AddBundleDealItemResponse, DeleteBundleDealParams, DeleteBundleDealResponse, DeleteBundleDealItemParams, DeleteBundleDealItemResponse, EndBundleDealParams, EndBundleDealResponse, GetBundleDealParams, GetBundleDealResponse, GetBundleDealItemParams, GetBundleDealItemResponse, GetBundleDealListParams, GetBundleDealListResponse, UpdateBundleDealParams, UpdateBundleDealResponse, UpdateBundleDealItemParams, UpdateBundleDealItemResponse } from "../schemas/bundle-deal.js";
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class BundleDealManager extends BaseManager {
     constructor(config: ShopeeConfig);
     /**
-     * Create a new bundle deal activity
-     * @param {AddBundleDealParams} params - Parameters for creating a new bundle deal
-     * @returns {Promise<AddBundleDealResponse>} The response containing the created bundle deal ID
+     * create bundle deal. Relevant restrictions refer to FAQ：https://open.shopee.com/faq/254
      *
-     * Note: A maximum of 1000 bundle deals can be created.
-     * The bundle deal must follow the pricing rules based on rule_type.
+     * @param {AddBundleDealRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<AddBundleDealResponse>} Promise resolving to the response
      */
-    addBundleDeal(params: AddBundleDealParams): Promise<AddBundleDealResponse>;
+    addBundleDeal(params: AddBundleDealRequest, options?: RequestOptions): Promise<AddBundleDealResponse>;
     /**
-     * Add items to an existing bundle deal activity
-     * @param {AddBundleDealItemParams} params - Parameters for adding items to a bundle deal
-     * @returns {Promise<AddBundleDealItemResponse>} The response containing lists of successful and failed items
+     * add product to bundle deal
      *
-     * The response includes:
-     * - success_list: Array of item IDs that were successfully added
-     * - failed_list: Array of items that failed to be added with error details
+     * @param {AddBundleDealItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<AddBundleDealItemResponse>} Promise resolving to the response
      */
-    addBundleDealItem(params: AddBundleDealItemParams): Promise<AddBundleDealItemResponse>;
+    addBundleDealItem(params: AddBundleDealItemRequest, options?: RequestOptions): Promise<AddBundleDealItemResponse>;
     /**
-     * Delete an existing bundle deal activity
-     * @param {DeleteBundleDealParams} params - Parameters for deleting a bundle deal
-     * @returns {Promise<DeleteBundleDealResponse>} The response containing the deleted bundle deal ID
+     * delete bundle deal
      *
-     * Note: Can only delete upcoming bundle deals that haven't started yet.
-     * Will return an error if attempting to delete a bundle deal that has already started.
+     * @param {DeleteBundleDealRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DeleteBundleDealResponse>} Promise resolving to the response
      */
-    deleteBundleDeal(params: DeleteBundleDealParams): Promise<DeleteBundleDealResponse>;
+    deleteBundleDeal(params: DeleteBundleDealRequest, options?: RequestOptions): Promise<DeleteBundleDealResponse>;
     /**
-     * Delete items from an existing bundle deal activity
-     * @param {DeleteBundleDealItemParams} params - Parameters for deleting items from a bundle deal
-     * @returns {Promise<DeleteBundleDealItemResponse>} The response containing lists of successful and failed deletions
+     * delete product in bundle deal
      *
-     * The response includes:
-     * - success_list: Array of item IDs that were successfully deleted
-     * - failed_list: Array of items that failed to be deleted with error details
+     * @param {DeleteBundleDealItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<DeleteBundleDealItemResponse>} Promise resolving to the response
      */
-    deleteBundleDealItem(params: DeleteBundleDealItemParams): Promise<DeleteBundleDealItemResponse>;
+    deleteBundleDealItem(params: DeleteBundleDealItemRequest, options?: RequestOptions): Promise<DeleteBundleDealItemResponse>;
     /**
-     * End an ongoing bundle deal activity immediately
-     * @param {EndBundleDealParams} params - Parameters for ending a bundle deal
-     * @returns {Promise<EndBundleDealResponse>} The response containing the ended bundle deal ID
+     * end bundle deal
      *
-     * Note: Can only end bundle deals that are currently ongoing/active.
-     * Will return an error if attempting to end an upcoming or expired bundle deal.
+     * @param {EndBundleDealRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<EndBundleDealResponse>} Promise resolving to the response
      */
-    endBundleDeal(params: EndBundleDealParams): Promise<EndBundleDealResponse>;
+    endBundleDeal(params: EndBundleDealRequest, options?: RequestOptions): Promise<EndBundleDealResponse>;
     /**
-     * Get detailed information about a bundle deal activity
-     * @param {GetBundleDealParams} params - Parameters for getting bundle deal details
-     * @returns {Promise<GetBundleDealResponse>} The response containing comprehensive bundle deal information
+     * get bundle deal detail
      *
-     * The response includes:
-     * - Basic bundle deal details (ID, name, timing, etc.)
-     * - Bundle deal rule configuration (type, pricing, min amount, etc.)
-     * - Purchase limits
-     * - Additional tiers if configured
+     * @param {GetBundleDealRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBundleDealResponse>} Promise resolving to the response
      */
-    getBundleDeal(params: GetBundleDealParams): Promise<GetBundleDealResponse>;
+    getBundleDeal(params: GetBundleDealRequest, options?: RequestOptions): Promise<GetBundleDealResponse>;
     /**
-     * Get the list of items in a bundle deal
-     * @param {GetBundleDealItemParams} params - Parameters for getting bundle deal items
-     * @returns {Promise<GetBundleDealItemResponse>} The response containing the list of item IDs
+     * get bundle deal item
      *
-     * The response includes:
-     * - item_list: Array of item IDs that are part of the bundle deal
+     * @param {GetBundleDealItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBundleDealItemResponse>} Promise resolving to the response
      */
-    getBundleDealItem(params: GetBundleDealItemParams): Promise<GetBundleDealItemResponse>;
+    getBundleDealItem(params: GetBundleDealItemRequest, options?: RequestOptions): Promise<GetBundleDealItemResponse>;
     /**
-     * Get a list of bundle deal activities with pagination
-     * @param {GetBundleDealListParams} params - Parameters for retrieving bundle deal list
-     * @param {BundleDealTimeStatus} [params.time_status] - Filter by bundle deal status (default: ALL)
-     * @param {number} [params.page_no] - Page number to retrieve (default: 1)
-     * @param {number} [params.page_size] - Number of items per page (default: 20, max: 1000)
-     * @returns {Promise<GetBundleDealListResponse>} The response containing a paginated list of bundle deals
+     * get bundle deal list
      *
-     * The response includes:
-     * - bundle_deal_list: List of bundle deals with full details
-     * - more: Boolean indicating if there are more pages
+     * @param {GetBundleDealListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetBundleDealListResponse>} Promise resolving to the response
      */
-    getBundleDealList(params?: GetBundleDealListParams): Promise<GetBundleDealListResponse>;
+    getBundleDealList(params?: GetBundleDealListRequest, options?: RequestOptions): Promise<GetBundleDealListResponse>;
     /**
-     * Update an existing bundle deal activity
-     * @param {UpdateBundleDealParams} params - Parameters for updating a bundle deal
-     * @returns {Promise<UpdateBundleDealResponse>} The response containing the updated bundle deal information
+     * update bundle deal. Relevant restrictions refer to FAQ：https://open.shopee.com/faq/254
      *
-     * Note: For ongoing bundle deals, update capabilities may be limited.
-     * Only certain fields can be modified depending on the bundle deal status.
+     * @param {UpdateBundleDealRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateBundleDealResponse>} Promise resolving to the response
      */
-    updateBundleDeal(params: UpdateBundleDealParams): Promise<UpdateBundleDealResponse>;
+    updateBundleDeal(params: UpdateBundleDealRequest, options?: RequestOptions): Promise<UpdateBundleDealResponse>;
     /**
-     * Update items in an existing bundle deal activity
-     * @param {UpdateBundleDealItemParams} params - Parameters for updating bundle deal items
-     * @returns {Promise<UpdateBundleDealItemResponse>} The response containing lists of successful and failed updates
+     * update product in bundle deal
      *
-     * The response includes:
-     * - success_list: Array of item IDs that were successfully updated
-     * - failed_list: Array of items that failed to be updated with error details
+     * @param {UpdateBundleDealItemRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateBundleDealItemResponse>} Promise resolving to the response
      */
-    updateBundleDealItem(params: UpdateBundleDealItemParams): Promise<UpdateBundleDealItemResponse>;
+    updateBundleDealItem(params: UpdateBundleDealItemRequest, options?: RequestOptions): Promise<UpdateBundleDealItemResponse>;
 }

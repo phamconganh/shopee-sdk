@@ -1,36 +1,39 @@
+import { ConfirmConsumedLostPushMessageRequest, ConfirmConsumedLostPushMessageResponse, GetAppPushConfigRequest, GetAppPushConfigResponse, GetLostPushMessageRequest, GetLostPushMessageResponse, SetAppPushConfigRequest, SetAppPushConfigResponse } from "../schemas/push.js";
 import { ShopeeConfig } from "../sdk.js";
-import { SetAppPushConfigParams, SetAppPushConfigResponse, GetAppPushConfigResponse, GetLostPushMessageResponse, ConfirmConsumedLostPushMessageParams, ConfirmConsumedLostPushMessageResponse } from "../schemas/push.js";
 import { BaseManager } from "./base.manager.js";
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class PushManager extends BaseManager {
     constructor(config: ShopeeConfig);
-    setAppPushConfig(params: SetAppPushConfigParams): Promise<SetAppPushConfigResponse>;
-    getAppPushConfig(): Promise<GetAppPushConfigResponse>;
+    /**
+     * Confirm consumed lost push message
+     *
+     * @param {ConfirmConsumedLostPushMessageRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<ConfirmConsumedLostPushMessageResponse>} Promise resolving to the response
+     */
+    confirmConsumedLostPushMessage(params: ConfirmConsumedLostPushMessageRequest, options?: RequestOptions): Promise<ConfirmConsumedLostPushMessageResponse>;
+    /**
+     * you can get your app current push config setting through this api
+     *
+     * @param {GetAppPushConfigRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetAppPushConfigResponse>} Promise resolving to the response
+     */
+    getAppPushConfig(params?: GetAppPushConfigRequest, options?: RequestOptions): Promise<GetAppPushConfigResponse>;
     /**
      * Get the lost push messages that were lost within 3 days of the current time and not confirmed to have been consumed
-     * @returns {Promise<GetLostPushMessageResponse>} Response containing up to 100 lost push messages
      *
-     * This API retrieves the earliest 100 lost push messages from the past 3 days that haven't been confirmed as consumed.
-     * If there are more than 100 messages, the response will indicate this via the has_next_page field,
-     * and you'll need to make additional calls to retrieve the remaining messages.
-     *
-     * The returned messages contain:
-     * - shop_id: The shop identifier (absent for partner level pushes)
-     * - code: The push notification identifier
-     * - timestamp: When the message was lost
-     * - data: The actual push message content (as a JSON string)
+     * @param {GetLostPushMessageRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetLostPushMessageResponse>} Promise resolving to the response
      */
-    getLostPushMessage(): Promise<GetLostPushMessageResponse>;
+    getLostPushMessage(params?: GetLostPushMessageRequest, options?: RequestOptions): Promise<GetLostPushMessageResponse>;
     /**
-     * Confirm that lost push messages have been consumed up to a specific message ID
-     * @param {ConfirmConsumedLostPushMessageParams} params - Parameters for confirming consumed lost push messages
-     * @param {number} params.last_message_id - The last_message_id returned by getLostPushMessage
-     * @returns {Promise<ConfirmConsumedLostPushMessageResponse>} Response indicating the confirmation result
+     * you can turn on or turn off your app push config setting through this open api
      *
-     * This API confirms that all lost push messages up to and including the specified last_message_id
-     * have been successfully consumed/processed by your application. After confirmation, these messages
-     * will no longer be returned by the getLostPushMessage API.
-     *
-     * Use this method after you have successfully processed the messages returned by getLostPushMessage.
+     * @param {SetAppPushConfigRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<SetAppPushConfigResponse>} Promise resolving to the response
      */
-    confirmConsumedLostPushMessage(params: ConfirmConsumedLostPushMessageParams): Promise<ConfirmConsumedLostPushMessageResponse>;
+    setAppPushConfig(params?: SetAppPushConfigRequest, options?: RequestOptions): Promise<SetAppPushConfigResponse>;
 }

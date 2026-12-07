@@ -1,332 +1,295 @@
+import { AddAllProductsToOpenCampaignRequest, AddAllProductsToOpenCampaignResponse, BatchAddProductsToOpenCampaignRequest, BatchAddProductsToOpenCampaignResponse, BatchEditProductsOpenCampaignSettingRequest, BatchEditProductsOpenCampaignSettingResponse, BatchGetProductsSuggestedRateRequest, BatchGetProductsSuggestedRateResponse, BatchRemoveProductsOpenCampaignSettingRequest, BatchRemoveProductsOpenCampaignSettingResponse, CreateNewTargetedCampaignRequest, CreateNewTargetedCampaignResponse, EditAffiliateListOfTargetedCampaignRequest, EditAffiliateListOfTargetedCampaignResponse, EditAllProductsOpenCampaignSettingRequest, EditAllProductsOpenCampaignSettingResponse, EditProductListOfTargetedCampaignRequest, EditProductListOfTargetedCampaignResponse, GetAffiliatePerformanceRequest, GetAffiliatePerformanceResponse, GetAutoAddNewProductToggleStatusRequest, GetAutoAddNewProductToggleStatusResponse, GetCampaignKeyMetricsPerformanceRequest, GetCampaignKeyMetricsPerformanceResponse, GetContentPerformanceRequest, GetContentPerformanceResponse, GetConversionReportRequest, GetConversionReportResponse, GetManagedAffiliateListRequest, GetManagedAffiliateListResponse, GetOpenCampaignAddedProductRequest, GetOpenCampaignAddedProductResponse, GetOpenCampaignBatchTaskResultRequest, GetOpenCampaignBatchTaskResultResponse, GetOpenCampaignNotAddedProductRequest, GetOpenCampaignNotAddedProductResponse, GetOpenCampaignPerformanceRequest, GetOpenCampaignPerformanceResponse, GetOptimizationSuggestionProductRequest, GetOptimizationSuggestionProductResponse, GetPerformanceDataUpdateTimeRequest, GetPerformanceDataUpdateTimeResponse, GetProductPerformanceRequest, GetProductPerformanceResponse, GetRecommendedAffiliateListRequest, GetRecommendedAffiliateListResponse, GetShopPerformanceRequest, GetShopPerformanceResponse, GetShopSuggestedRateRequest, GetShopSuggestedRateResponse, GetTargetedCampaignAddableProductListRequest, GetTargetedCampaignAddableProductListResponse, GetTargetedCampaignListRequest, GetTargetedCampaignListResponse, GetTargetedCampaignPerformanceRequest, GetTargetedCampaignPerformanceResponse, GetTargetedCampaignSettingsRequest, GetTargetedCampaignSettingsResponse, GetValidationListRequest, GetValidationListResponse, GetValidationReportRequest, GetValidationReportResponse, QueryAffiliateListRequest, QueryAffiliateListResponse, RemoveAllProductsOpenCampaignSettingRequest, RemoveAllProductsOpenCampaignSettingResponse, TerminateTargetedCampaignRequest, TerminateTargetedCampaignResponse, UpdateAutoAddNewProductSettingRequest, UpdateAutoAddNewProductSettingResponse, UpdateBasicInfoOfTargetedCampaignRequest, UpdateBasicInfoOfTargetedCampaignResponse } from "../schemas/ams.js";
 import { ShopeeConfig } from "../sdk.js";
 import { BaseManager } from "./base.manager.js";
-import { AddAllProductsToOpenCampaignParams, AddAllProductsToOpenCampaignResponse, BatchAddProductsToOpenCampaignParams, BatchAddProductsToOpenCampaignResponse, BatchEditProductsOpenCampaignSettingParams, BatchEditProductsOpenCampaignSettingResponse, BatchGetProductsSuggestedRateParams, BatchGetProductsSuggestedRateResponse, BatchRemoveProductsOpenCampaignSettingParams, BatchRemoveProductsOpenCampaignSettingResponse, CreateNewTargetedCampaignParams, CreateNewTargetedCampaignResponse, EditAffiliateListOfTargetedCampaignParams, EditAffiliateListOfTargetedCampaignResponse, EditAllProductsOpenCampaignSettingParams, EditAllProductsOpenCampaignSettingResponse, EditProductListOfTargetedCampaignParams, EditProductListOfTargetedCampaignResponse, GetAffiliatePerformanceParams, GetAffiliatePerformanceResponse, GetAutoAddNewProductToggleStatusResponse, GetCampaignKeyMetricsPerformanceParams, GetCampaignKeyMetricsPerformanceResponse, GetContentPerformanceParams, GetContentPerformanceResponse, GetConversionReportParams, GetConversionReportResponse, GetManagedAffiliateListParams, GetManagedAffiliateListResponse, GetOpenCampaignAddedProductParams, GetOpenCampaignAddedProductResponse, GetOpenCampaignBatchTaskResultParams, GetOpenCampaignBatchTaskResultResponse, GetOpenCampaignNotAddedProductParams, GetOpenCampaignNotAddedProductResponse, GetOpenCampaignPerformanceParams, GetOpenCampaignPerformanceResponse, GetOptimizationSuggestionProductParams, GetOptimizationSuggestionProductResponse, GetPerformanceDataUpdateTimeParams, GetPerformanceDataUpdateTimeResponse, GetProductPerformanceParams, GetProductPerformanceResponse, GetRecommendedAffiliateListParams, GetRecommendedAffiliateListResponse, AmsGetShopPerformanceParams, AmsGetShopPerformanceResponse, GetShopSuggestedRateResponse, GetTargetedCampaignAddableProductListParams, GetTargetedCampaignAddableProductListResponse, GetTargetedCampaignListParams, GetTargetedCampaignListResponse, GetTargetedCampaignPerformanceParams, GetTargetedCampaignPerformanceResponse, GetTargetedCampaignSettingsParams, GetTargetedCampaignSettingsResponse, GetValidationListResponse, GetValidationReportParams, GetValidationReportResponse, QueryAffiliateListParams, QueryAffiliateListResponse, RemoveAllProductsOpenCampaignSettingResponse, TerminateTargetedCampaignParams, TerminateTargetedCampaignResponse, UpdateAutoAddNewProductSettingParams, UpdateAutoAddNewProductSettingResponse, UpdateBasicInfoOfTargetedCampaignParams, UpdateBasicInfoOfTargetedCampaignResponse } from "../schemas/ams.js";
-/**
- * AMS (Affiliate Marketing Solution) Manager
- *
- * This manager provides methods for managing affiliate marketing campaigns,
- * including open campaigns, targeted campaigns, performance tracking, and affiliate management.
- */
+import { RequestOptions } from "../schemas/fetch.js";
 export declare class AmsManager extends BaseManager {
     constructor(config: ShopeeConfig);
     /**
-     * Add all products to open campaign
+     * Add all eligible products into the Open Campaign. We will only return the general error that caused the whole task failure, without returning the specific error for each product in the v2.ams.get_open_campaign_batch_task_result API. If you want to get the result for each products, you can use v2.ams.batch_add_products_to_open_campaign by pagination manually, or check the product status by using the GET API after the task progress turn to 100%.
      *
-     * Use this API to add all shop products to the open campaign with specified commission rate and period.
-     *
-     * @param params - Parameters for adding all products
-     * @returns Promise with task ID for checking batch task result
+     * @param {AddAllProductsToOpenCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<AddAllProductsToOpenCampaignResponse>} Promise resolving to the response
      */
-    addAllProductsToOpenCampaign(params: AddAllProductsToOpenCampaignParams): Promise<AddAllProductsToOpenCampaignResponse>;
+    addAllProductsToOpenCampaign(params: AddAllProductsToOpenCampaignRequest, options?: RequestOptions): Promise<AddAllProductsToOpenCampaignResponse>;
     /**
-     * Batch add products to open campaign
+     * Batch add products to the Open Campaign for a given list of product IDs
      *
-     * Use this API to add specific products to the open campaign.
-     *
-     * @param params - Parameters including item IDs, commission rate, and period
-     * @returns Promise with task ID for checking batch task result
+     * @param {BatchAddProductsToOpenCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BatchAddProductsToOpenCampaignResponse>} Promise resolving to the response
      */
-    batchAddProductsToOpenCampaign(params: BatchAddProductsToOpenCampaignParams): Promise<BatchAddProductsToOpenCampaignResponse>;
+    batchAddProductsToOpenCampaign(params: BatchAddProductsToOpenCampaignRequest, options?: RequestOptions): Promise<BatchAddProductsToOpenCampaignResponse>;
     /**
-     * Batch edit products open campaign setting
+     * Batch update open campaign settings for a given list of product IDs
      *
-     * Use this API to edit settings for multiple products in the open campaign.
-     *
-     * @param params - Parameters including campaign IDs and new settings
-     * @returns Promise with task ID for checking batch task result
+     * @param {BatchEditProductsOpenCampaignSettingRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BatchEditProductsOpenCampaignSettingResponse>} Promise resolving to the response
      */
-    batchEditProductsOpenCampaignSetting(params: BatchEditProductsOpenCampaignSettingParams): Promise<BatchEditProductsOpenCampaignSettingResponse>;
+    batchEditProductsOpenCampaignSetting(params: BatchEditProductsOpenCampaignSettingRequest, options?: RequestOptions): Promise<BatchEditProductsOpenCampaignSettingResponse>;
     /**
-     * Batch get products suggested rate
+     * Fetch suggested rates for a given list of product IDs
      *
-     * Use this API to get suggested commission rates for multiple products.
-     *
-     * @param params - Parameters with item ID list
-     * @returns Promise with suggested rates for each item
+     * @param {BatchGetProductsSuggestedRateRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BatchGetProductsSuggestedRateResponse>} Promise resolving to the response
      */
-    batchGetProductsSuggestedRate(params: BatchGetProductsSuggestedRateParams): Promise<BatchGetProductsSuggestedRateResponse>;
+    batchGetProductsSuggestedRate(params: BatchGetProductsSuggestedRateRequest, options?: RequestOptions): Promise<BatchGetProductsSuggestedRateResponse>;
     /**
-     * Batch remove products open campaign setting
+     * Batch update products from Open Campaign for a given list of product IDs
      *
-     * Use this API to remove multiple products from the open campaign.
-     *
-     * @param params - Parameters with campaign IDs to remove
-     * @returns Promise with task ID for checking batch task result
+     * @param {BatchRemoveProductsOpenCampaignSettingRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<BatchRemoveProductsOpenCampaignSettingResponse>} Promise resolving to the response
      */
-    batchRemoveProductsOpenCampaignSetting(params: BatchRemoveProductsOpenCampaignSettingParams): Promise<BatchRemoveProductsOpenCampaignSettingResponse>;
+    batchRemoveProductsOpenCampaignSetting(params: BatchRemoveProductsOpenCampaignSettingRequest, options?: RequestOptions): Promise<BatchRemoveProductsOpenCampaignSettingResponse>;
     /**
-     * Edit all products open campaign setting
+     * Create a new campaign with custom product & affiliate selections, and basic info filling.
      *
-     * Use this API to edit settings for all products in the open campaign.
-     *
-     * @param params - Parameters with new commission rate and period
-     * @returns Promise with task ID for checking batch task result
+     * @param {CreateNewTargetedCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<CreateNewTargetedCampaignResponse>} Promise resolving to the response
      */
-    editAllProductsOpenCampaignSetting(params: EditAllProductsOpenCampaignSettingParams): Promise<EditAllProductsOpenCampaignSettingResponse>;
+    createNewTargetedCampaign(params: CreateNewTargetedCampaignRequest, options?: RequestOptions): Promise<CreateNewTargetedCampaignResponse>;
     /**
-     * Get open campaign added product list
+     * Modify the selected affiliate list in an existing target campaign
      *
-     * Use this API to get the list of products added to the open campaign.
-     *
-     * @param params - Pagination and search parameters
-     * @returns Promise with list of added products
+     * @param {EditAffiliateListOfTargetedCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<EditAffiliateListOfTargetedCampaignResponse>} Promise resolving to the response
      */
-    getOpenCampaignAddedProduct(params: GetOpenCampaignAddedProductParams): Promise<GetOpenCampaignAddedProductResponse>;
+    editAffiliateListOfTargetedCampaign(params: EditAffiliateListOfTargetedCampaignRequest, options?: RequestOptions): Promise<EditAffiliateListOfTargetedCampaignResponse>;
+    /**
+     * Update for all products in the Open Campaign. We will only return the general error that caused the whole task failure, without returning the specific error for each product in the v2.ams.get_open_campaign_batch_task_result API. If you want to get the result for each products, you can use v2.ams.batch_edit_products_open_campaign_setting by pagination manually, or check the product status by using the GET API after the task progress turn to 100%.
+     *
+     * @param {EditAllProductsOpenCampaignSettingRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<EditAllProductsOpenCampaignSettingResponse>} Promise resolving to the response
+     */
+    editAllProductsOpenCampaignSetting(params?: EditAllProductsOpenCampaignSettingRequest, options?: RequestOptions): Promise<EditAllProductsOpenCampaignSettingResponse>;
+    /**
+     * Modify the selected product list in an existing target campaign
+     *
+     * @param {EditProductListOfTargetedCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<EditProductListOfTargetedCampaignResponse>} Promise resolving to the response
+     */
+    editProductListOfTargetedCampaign(params: EditProductListOfTargetedCampaignRequest, options?: RequestOptions): Promise<EditProductListOfTargetedCampaignResponse>;
+    /**
+     * Retrieve affiliate performance of the shop.
+     *
+     * @param {GetAffiliatePerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetAffiliatePerformanceResponse>} Promise resolving to the response
+     */
+    getAffiliatePerformance(params: GetAffiliatePerformanceRequest, options?: RequestOptions): Promise<GetAffiliatePerformanceResponse>;
+    /**
+     * Check if auto-add new product is currently enabled
+     *
+     * @param {GetAutoAddNewProductToggleStatusRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetAutoAddNewProductToggleStatusResponse>} Promise resolving to the response
+     */
+    getAutoAddNewProductToggleStatus(params?: GetAutoAddNewProductToggleStatusRequest, options?: RequestOptions): Promise<GetAutoAddNewProductToggleStatusResponse>;
+    /**
+     * Retrieve key metrics for Open and Targeted campaigns
+     *
+     * @param {GetCampaignKeyMetricsPerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetCampaignKeyMetricsPerformanceResponse>} Promise resolving to the response
+     */
+    getCampaignKeyMetricsPerformance(params: GetCampaignKeyMetricsPerformanceRequest, options?: RequestOptions): Promise<GetCampaignKeyMetricsPerformanceResponse>;
+    /**
+     * Retrieve content performance of the shop
+     *
+     * @param {GetContentPerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetContentPerformanceResponse>} Promise resolving to the response
+     */
+    getContentPerformance(params: GetContentPerformanceRequest, options?: RequestOptions): Promise<GetContentPerformanceResponse>;
+    /**
+     * Retrieve the shop's conversion report with details about each order, item, affiliate, campaign.You can filter results using one or multiple time ranges, and the final result will be the intersection of these ranges. Due to data volume limitations, the maximum queryable time span is three months, etc.Maximum data can be viewed is 500 pages, please export data for more details.
+     *
+     * @param {GetConversionReportRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetConversionReportResponse>} Promise resolving to the response
+     */
+    getConversionReport(params: GetConversionReportRequest, options?: RequestOptions): Promise<GetConversionReportResponse>;
+    /**
+     * Returns affiliates that are saved to managed affiliate list
+     *
+     * @param {GetManagedAffiliateListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetManagedAffiliateListResponse>} Promise resolving to the response
+     */
+    getManagedAffiliateList(params: GetManagedAffiliateListRequest, options?: RequestOptions): Promise<GetManagedAffiliateListResponse>;
+    /**
+     * Retrieve all products currently in the Open Campaign, including campaign status, commission rate, and promotion period
+     *
+     * @param {GetOpenCampaignAddedProductRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOpenCampaignAddedProductResponse>} Promise resolving to the response
+     */
+    getOpenCampaignAddedProduct(params: GetOpenCampaignAddedProductRequest, options?: RequestOptions): Promise<GetOpenCampaignAddedProductResponse>;
     /**
      * Get open campaign batch task result
      *
-     * Use this API to check the status and result of a batch operation.
-     *
-     * @param params - Parameters with task ID
-     * @returns Promise with task status and results
+     * @param {GetOpenCampaignBatchTaskResultRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOpenCampaignBatchTaskResultResponse>} Promise resolving to the response
      */
-    getOpenCampaignBatchTaskResult(params: GetOpenCampaignBatchTaskResultParams): Promise<GetOpenCampaignBatchTaskResultResponse>;
+    getOpenCampaignBatchTaskResult(params: GetOpenCampaignBatchTaskResultRequest, options?: RequestOptions): Promise<GetOpenCampaignBatchTaskResultResponse>;
     /**
-     * Get open campaign not added product list
+     * Retrieve eligible products not yet added to the Open Campaign
      *
-     * Use this API to get products that are not yet added to the open campaign.
-     *
-     * @param params - Pagination and search parameters
-     * @returns Promise with list of not added products
+     * @param {GetOpenCampaignNotAddedProductRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOpenCampaignNotAddedProductResponse>} Promise resolving to the response
      */
-    getOpenCampaignNotAddedProduct(params: GetOpenCampaignNotAddedProductParams): Promise<GetOpenCampaignNotAddedProductResponse>;
+    getOpenCampaignNotAddedProduct(params: GetOpenCampaignNotAddedProductRequest, options?: RequestOptions): Promise<GetOpenCampaignNotAddedProductResponse>;
     /**
-     * Get open campaign performance
+     * Retrieve all products in the Open Campaign along with performance data
      *
-     * Use this API to get performance data for the open campaign.
-     *
-     * @param params - Period type, date range, and pagination parameters
-     * @returns Promise with performance data
+     * @param {GetOpenCampaignPerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOpenCampaignPerformanceResponse>} Promise resolving to the response
      */
-    getOpenCampaignPerformance(params: GetOpenCampaignPerformanceParams): Promise<GetOpenCampaignPerformanceResponse>;
+    getOpenCampaignPerformance(params: GetOpenCampaignPerformanceRequest, options?: RequestOptions): Promise<GetOpenCampaignPerformanceResponse>;
     /**
-     * Remove all products from open campaign
+     * Retrieve products with suggestions to improve performance
      *
-     * Use this API to remove all products from the open campaign.
-     *
-     * @returns Promise with task ID for checking batch task result
+     * @param {GetOptimizationSuggestionProductRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetOptimizationSuggestionProductResponse>} Promise resolving to the response
      */
-    removeAllProductsOpenCampaignSetting(): Promise<RemoveAllProductsOpenCampaignSettingResponse>;
+    getOptimizationSuggestionProduct(params: GetOptimizationSuggestionProductRequest, options?: RequestOptions): Promise<GetOptimizationSuggestionProductResponse>;
     /**
-     * Create a new targeted campaign
+     * Retrieve the latest date of AMS dashboard data metrics update.
      *
-     * Use this API to create a targeted campaign with specific products and affiliates.
-     *
-     * @param params - Campaign details including name, period, items, and affiliates
-     * @returns Promise with created campaign ID and any failed items/affiliates
+     * @param {GetPerformanceDataUpdateTimeRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetPerformanceDataUpdateTimeResponse>} Promise resolving to the response
      */
-    createNewTargetedCampaign(params: CreateNewTargetedCampaignParams): Promise<CreateNewTargetedCampaignResponse>;
+    getPerformanceDataUpdateTime(params: GetPerformanceDataUpdateTimeRequest, options?: RequestOptions): Promise<GetPerformanceDataUpdateTimeResponse>;
     /**
-     * Edit affiliate list of targeted campaign
+     * Retrieve product performance of the shop.
      *
-     * Use this API to add or remove affiliates from a targeted campaign.
-     *
-     * @param params - Campaign ID, edit type (add/remove), and affiliate list
-     * @returns Promise with campaign ID and any failed affiliates
+     * @param {GetProductPerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetProductPerformanceResponse>} Promise resolving to the response
      */
-    editAffiliateListOfTargetedCampaign(params: EditAffiliateListOfTargetedCampaignParams): Promise<EditAffiliateListOfTargetedCampaignResponse>;
+    getProductPerformance(params: GetProductPerformanceRequest, options?: RequestOptions): Promise<GetProductPerformanceResponse>;
     /**
-     * Edit product list of targeted campaign
+     * Returns top 200 recommended affiliates that can be added to a campaign
      *
-     * Use this API to add, remove, or edit products in a targeted campaign.
-     *
-     * @param params - Campaign ID, edit type (add/remove/edit), and item list
-     * @returns Promise with campaign ID and any failed items
+     * @param {GetRecommendedAffiliateListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetRecommendedAffiliateListResponse>} Promise resolving to the response
      */
-    editProductListOfTargetedCampaign(params: EditProductListOfTargetedCampaignParams): Promise<EditProductListOfTargetedCampaignResponse>;
+    getRecommendedAffiliateList(params: GetRecommendedAffiliateListRequest, options?: RequestOptions): Promise<GetRecommendedAffiliateListResponse>;
     /**
-     * Get targeted campaign addable product list
+     * Retrieve overall key metrics for all channels or specific channels.
      *
-     * Use this API to get products that can be added to targeted campaigns.
-     *
-     * @param params - Pagination and search parameters
-     * @returns Promise with list of addable products
+     * @param {GetShopPerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShopPerformanceResponse>} Promise resolving to the response
      */
-    getTargetedCampaignAddableProductList(params: GetTargetedCampaignAddableProductListParams): Promise<GetTargetedCampaignAddableProductListResponse>;
+    getShopPerformance(params: GetShopPerformanceRequest, options?: RequestOptions): Promise<GetShopPerformanceResponse>;
     /**
-     * Get targeted campaign list
+     * Retrieve suggested rates for all eligible products
      *
-     * Use this API to get a list of targeted campaigns with optional filters.
-     *
-     * @param params - Pagination and filter parameters
-     * @returns Promise with list of campaigns
+     * @param {GetShopSuggestedRateRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetShopSuggestedRateResponse>} Promise resolving to the response
      */
-    getTargetedCampaignList(params?: GetTargetedCampaignListParams): Promise<GetTargetedCampaignListResponse>;
+    getShopSuggestedRate(params?: GetShopSuggestedRateRequest, options?: RequestOptions): Promise<GetShopSuggestedRateResponse>;
     /**
-     * Get targeted campaign performance
+     * Returns a list of products that can be added to a targeted campaign
      *
-     * Use this API to get performance data for targeted campaigns.
-     *
-     * @param params - Period type, date range, and pagination parameters
-     * @returns Promise with campaign performance data
+     * @param {GetTargetedCampaignAddableProductListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTargetedCampaignAddableProductListResponse>} Promise resolving to the response
      */
-    getTargetedCampaignPerformance(params: GetTargetedCampaignPerformanceParams): Promise<GetTargetedCampaignPerformanceResponse>;
+    getTargetedCampaignAddableProductList(params: GetTargetedCampaignAddableProductListRequest, options?: RequestOptions): Promise<GetTargetedCampaignAddableProductListResponse>;
     /**
-     * Get targeted campaign settings
+     * Retrieve all current targeted campaigns created by the seller
      *
-     * Use this API to get detailed settings of a specific targeted campaign.
-     *
-     * @param params - Campaign ID
-     * @returns Promise with campaign settings including items and affiliates
+     * @param {GetTargetedCampaignListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTargetedCampaignListResponse>} Promise resolving to the response
      */
-    getTargetedCampaignSettings(params: GetTargetedCampaignSettingsParams): Promise<GetTargetedCampaignSettingsResponse>;
+    getTargetedCampaignList(params: GetTargetedCampaignListRequest, options?: RequestOptions): Promise<GetTargetedCampaignListResponse>;
     /**
-     * Terminate targeted campaign
+     * Retrieve a list of Targeted Campaigns and their performance data
      *
-     * Use this API to terminate an active targeted campaign.
-     *
-     * @param params - Campaign ID to terminate
-     * @returns Promise with terminated campaign ID
+     * @param {GetTargetedCampaignPerformanceRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTargetedCampaignPerformanceResponse>} Promise resolving to the response
      */
-    terminateTargetedCampaign(params: TerminateTargetedCampaignParams): Promise<TerminateTargetedCampaignResponse>;
+    getTargetedCampaignPerformance(params: GetTargetedCampaignPerformanceRequest, options?: RequestOptions): Promise<GetTargetedCampaignPerformanceResponse>;
     /**
-     * Update basic info of targeted campaign
+     * For each campaign, return: campaign basic info (name, status, promotion period, message), selected product list (with product name & ID), selected affiliate list (with affiliate names)
      *
-     * Use this API to update basic information of a targeted campaign.
-     *
-     * @param params - Campaign ID and fields to update
-     * @returns Promise with updated campaign ID
+     * @param {GetTargetedCampaignSettingsRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetTargetedCampaignSettingsResponse>} Promise resolving to the response
      */
-    updateBasicInfoOfTargetedCampaign(params: UpdateBasicInfoOfTargetedCampaignParams): Promise<UpdateBasicInfoOfTargetedCampaignResponse>;
+    getTargetedCampaignSettings(params: GetTargetedCampaignSettingsRequest, options?: RequestOptions): Promise<GetTargetedCampaignSettingsResponse>;
     /**
-     * Get affiliate performance
+     * Retrieve the seller's AMS validation bill
      *
-     * Use this API to get performance data by affiliate.
-     *
-     * @param params - Period type, date range, and pagination parameters
-     * @returns Promise with affiliate performance data
+     * @param {GetValidationListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetValidationListResponse>} Promise resolving to the response
      */
-    getAffiliatePerformance(params: GetAffiliatePerformanceParams): Promise<GetAffiliatePerformanceResponse>;
+    getValidationList(params?: GetValidationListRequest, options?: RequestOptions): Promise<GetValidationListResponse>;
     /**
-     * Get auto add new product toggle status
+     * Retrieve detailed information for a specific validation bill
      *
-     * Use this API to check if auto-add new product feature is enabled.
-     *
-     * @returns Promise with toggle status and commission rate
+     * @param {GetValidationReportRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<GetValidationReportResponse>} Promise resolving to the response
      */
-    getAutoAddNewProductToggleStatus(): Promise<GetAutoAddNewProductToggleStatusResponse>;
+    getValidationReport(params: GetValidationReportRequest, options?: RequestOptions): Promise<GetValidationReportResponse>;
     /**
-     * Get campaign key metrics performance
+     * Retrieve affiliate information by affiliate id.
      *
-     * Use this API to get overall key metrics for campaigns.
-     *
-     * @param params - Period type and date range
-     * @returns Promise with aggregated performance metrics
+     * @param {QueryAffiliateListRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<QueryAffiliateListResponse>} Promise resolving to the response
      */
-    getCampaignKeyMetricsPerformance(params: GetCampaignKeyMetricsPerformanceParams): Promise<GetCampaignKeyMetricsPerformanceResponse>;
+    queryAffiliateList(params: QueryAffiliateListRequest, options?: RequestOptions): Promise<QueryAffiliateListResponse>;
     /**
-     * Get content performance
+     * Remove the entire product list of Open Campaign. We will only return the general error that caused the whole task failure, without returning the specific error for each product in the v2.ams.get_open_campaign_batch_task_result API. If you want to get the result for each products, you can use v2.ams. batch_remove_products_open_campaign_setting by pagination manually, or check the product status by using the GET API after the task progress turn to 100%.
      *
-     * Use this API to get performance data by content.
-     *
-     * @param params - Period type, date range, and pagination parameters
-     * @returns Promise with content performance data
+     * @param {RemoveAllProductsOpenCampaignSettingRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<RemoveAllProductsOpenCampaignSettingResponse>} Promise resolving to the response
      */
-    getContentPerformance(params: GetContentPerformanceParams): Promise<GetContentPerformanceResponse>;
+    removeAllProductsOpenCampaignSetting(params?: RemoveAllProductsOpenCampaignSettingRequest, options?: RequestOptions): Promise<RemoveAllProductsOpenCampaignSettingResponse>;
     /**
-     * Get conversion report
+     * Change target campaign status to "terminated" to stop all affiliate promotion activity
      *
-     * Use this API to get detailed conversion data with optional filters.
-     *
-     * @param params - Pagination and filter parameters
-     * @returns Promise with conversion report data
+     * @param {TerminateTargetedCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<TerminateTargetedCampaignResponse>} Promise resolving to the response
      */
-    getConversionReport(params?: GetConversionReportParams): Promise<GetConversionReportResponse>;
+    terminateTargetedCampaign(params: TerminateTargetedCampaignRequest, options?: RequestOptions): Promise<TerminateTargetedCampaignResponse>;
     /**
-     * Get managed affiliate list
+     * Change auto-add toggle and default commission rate setting
      *
-     * Use this API to get the list of affiliates managed by the shop.
-     *
-     * @param params - Pagination parameters
-     * @returns Promise with list of managed affiliates
+     * @param {UpdateAutoAddNewProductSettingRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateAutoAddNewProductSettingResponse>} Promise resolving to the response
      */
-    getManagedAffiliateList(params?: GetManagedAffiliateListParams): Promise<GetManagedAffiliateListResponse>;
+    updateAutoAddNewProductSetting(params: UpdateAutoAddNewProductSettingRequest, options?: RequestOptions): Promise<UpdateAutoAddNewProductSettingResponse>;
     /**
-     * Get optimization suggestion product
+     * Edit campaign name, promotion period, message, and budget (if the shop is whitelisted) of target campaign
      *
-     * Use this API to get products with optimization suggestions.
-     *
-     * @param params - Pagination and filter parameters
-     * @returns Promise with products and their suggested optimizations
+     * @param {UpdateBasicInfoOfTargetedCampaignRequest} params Request parameters
+     * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+     * @returns {Promise<UpdateBasicInfoOfTargetedCampaignResponse>} Promise resolving to the response
      */
-    getOptimizationSuggestionProduct(params?: GetOptimizationSuggestionProductParams): Promise<GetOptimizationSuggestionProductResponse>;
-    /**
-     * Get performance data update time
-     *
-     * Use this API to get the latest data date for performance data.
-     *
-     * @param params - Marker type (e.g., AmsMarker)
-     * @returns Promise with latest data date
-     */
-    getPerformanceDataUpdateTime(params: GetPerformanceDataUpdateTimeParams): Promise<GetPerformanceDataUpdateTimeResponse>;
-    /**
-     * Get product performance
-     *
-     * Use this API to get performance data by product.
-     *
-     * @param params - Period type, date range, and pagination parameters
-     * @returns Promise with product performance data
-     */
-    getProductPerformance(params: GetProductPerformanceParams): Promise<GetProductPerformanceResponse>;
-    /**
-     * Get recommended affiliate list
-     *
-     * Use this API to get a list of recommended affiliates for the shop.
-     *
-     * @param params - Page size parameter
-     * @returns Promise with list of recommended affiliates
-     */
-    getRecommendedAffiliateList(params?: GetRecommendedAffiliateListParams): Promise<GetRecommendedAffiliateListResponse>;
-    /**
-     * Get shop performance
-     *
-     * Use this API to retrieve overall key metrics for all channels or specific channels.
-     *
-     * @param params - Period type, date range, order type, and channel
-     * @returns Promise with shop-level performance metrics
-     */
-    getShopPerformance(params: AmsGetShopPerformanceParams): Promise<AmsGetShopPerformanceResponse>;
-    /**
-     * Get shop suggested rate
-     *
-     * Use this API to get the suggested commission rate for the shop.
-     *
-     * @returns Promise with suggested rate and rate range
-     */
-    getShopSuggestedRate(): Promise<GetShopSuggestedRateResponse>;
-    /**
-     * Get validation list
-     *
-     * Use this API to get the list of validation periods.
-     *
-     * @returns Promise with list of validation periods
-     */
-    getValidationList(): Promise<GetValidationListResponse>;
-    /**
-     * Get validation report
-     *
-     * Use this API to get detailed validation report data.
-     *
-     * @param params - Pagination and filter parameters
-     * @returns Promise with validation report data
-     */
-    getValidationReport(params?: GetValidationReportParams): Promise<GetValidationReportResponse>;
-    /**
-     * Query affiliate list
-     *
-     * Use this API to search for affiliates by ID or name.
-     *
-     * @param params - Query type (id/name) and search criteria
-     * @returns Promise with matching affiliates
-     */
-    queryAffiliateList(params: QueryAffiliateListParams): Promise<QueryAffiliateListResponse>;
-    /**
-     * Update auto add new product setting
-     *
-     * Use this API to enable/disable and configure auto-add new product feature.
-     *
-     * @param params - Toggle status and commission rate
-     * @returns Promise with empty response on success
-     */
-    updateAutoAddNewProductSetting(params: UpdateAutoAddNewProductSettingParams): Promise<UpdateAutoAddNewProductSettingResponse>;
+    updateBasicInfoOfTargetedCampaign(params: UpdateBasicInfoOfTargetedCampaignRequest, options?: RequestOptions): Promise<UpdateBasicInfoOfTargetedCampaignResponse>;
 }
